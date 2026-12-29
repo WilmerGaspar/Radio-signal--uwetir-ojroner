@@ -1,5 +1,7 @@
 """Baja N estallidos al azar (semilla fija) del Catalogo 1 de CHIME/FRB y guarda solo la curva de luz.
-Fuente: CANFAR, doi:10.11570/21.0007. Verifica el MD5 de cada archivo. Uso: python bajar_chime.py [N]"""
+Fuente: CANFAR, doi:10.11570/21.0007. Verifica el MD5 de cada archivo.
+Uso: python bajar_chime.py [N]          N al azar, en curvas/
+     python bajar_chime.py --multiples  los que tienen varios subpulsos segun el Catalogo 2, en curvas_multiples/"""
 import re, sys, os, hashlib, tempfile, subprocess, numpy as np, h5py
 from concurrent.futures import ProcessPoolExecutor, as_completed
 BASE = "https://cadc-west-01.canfar.net/vault"
@@ -45,13 +47,18 @@ def one(a):
         os.remove(tmp)
 
 if __name__ == "__main__":
-    n = int(sys.argv[1]) if len(sys.argv) > 1 else 100
+    multi = "--multiples" in sys.argv
+    if multi: OUT = "curvas_multiples"
+    n = int(sys.argv[1]) if len(sys.argv) > 1 and not multi else 100
     os.makedirs(OUT, exist_ok=True); curl(f"{BASE}/nodes/{DIR}?limit=5000", "lista.xml")
     t = open("lista.xml").read(); L = []
     for a, b in re.findall(r"<vos:node\b([^>]*)>(.*?)(?=<vos:node\b|\Z)", t, flags=re.S):
         u = re.search(r'uri="[^"]*/([^/"]+\.h5)"', a); m = re.search(r"core#MD5\"[^>]*>(?:md5:)?([0-9a-f]{32})", b)
         if u: L.append((u.group(1), m and m.group(1)))
     L.sort(); pick = [L[i] for i in np.random.default_rng(SEED).permutation(len(L))[:n]]
+    if multi:
+        from comparar_catalogo import subpulsos
+        S = subpulsos(); pick = [p for p in L if len(S.get(p[0].split("_")[0], [])) > 1]
     pick = [p for p in pick if not os.path.exists(f"{OUT}/{p[0].split('_')[0]}.npz")]
     print(len(L), "archivos;", sum(m is not None for _, m in L), "con MD5; por bajar", len(pick), flush=True)
     with ProcessPoolExecutor(6) as ex:

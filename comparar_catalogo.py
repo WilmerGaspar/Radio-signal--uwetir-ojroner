@@ -6,10 +6,19 @@ CAT = "chimefrbcat2.csv"
 URL = "https://cadc-west-01.canfar.net/vault/files/AstroDataCitationDOI/CISTI.CANFAR/25.0066/data/table/chimefrbcat2.csv"
 def job(f):
     r = AgenteRaw().correr(np.load(f)["x"]); m = r["medida"]; return os.path.basename(f)[:-4], r["veredicto"], m["picos_morse"], m["fuerza"], m["montaje"], len(np.load(f)["x"])
-if __name__ == "__main__":
+def leer_catalogo():
     if not os.path.exists(CAT): subprocess.run(["curl", "-sSfL", "-o", CAT, URL], check=True)
     sub = collections.defaultdict(list)
     for r in csv.DictReader(open(CAT)): sub[r["tns_name"]].append(r)
+    return sub
+def subpulsos():
+    """Tiempo de llegada de cada subpulso, en ms desde el primero (solo Catalogo 1)."""
+    S = {}
+    for n, R in leer_catalogo().items():
+        if R[0]["catalog1_flag"] == "1": t = sorted({r["sub_num"]: float(r["mjd_400"]) for r in R}.values()); S[n] = [(x - t[0]) * 86400e3 for x in t]
+    return S
+if __name__ == "__main__":
+    sub = leer_catalogo()
     with Pool(4) as p: R = p.map(job, sorted(glob.glob("curvas/*.npz"), key=lambda f: -os.path.getsize(f)), chunksize=4)
     T = [dict(nombre=n, veredicto=v, agente=k, fuerza=round(f, 1), montaje=mo, puntos=L, catalogo=len({r["sub_num"] for r in sub[n]}), mjd=[r["mjd_400"] for r in sub[n]]) for n, v, k, f, mo, L in R]
     json.dump(T, open("comparacion_catalogo.json", "w"), indent=1)

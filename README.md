@@ -27,9 +27,27 @@ Veredictos: **SENAL** (los dos instrumentos coinciden), **DUDOSA** (solo uno), *
 | Contar 1 a 4 pulsos simulados, S/N 15 o más | 100% |
 | Contar pulsos simulados, S/N 8 | poco fiable (50 a 100%) |
 
-Comparado con el catálogo oficial (`comparar_catalogo.py`), en los 39 estallidos fuertes el conteo coincide en 36 (92%).
-Ojo: 37 de esos 39 tienen un solo pulso, así que decir siempre "uno" acertaría 95%. Los 2 con varios subpulsos salieron bien
-(FRB20181019A: 2 subpulsos a 63.7 ms; FRB20181119D: 3). Dos casos son pocos: el Catálogo 1 tiene 41 con varios subpulsos.
+## ¿Cuenta bien los pulsos? (`prueba_multiples.py`)
+Los 41 estallidos del Catálogo 1 con varios subpulsos oficiales, contra 92 de un solo pulso. El agente no se ajustó con estos datos
+(7 de los 41 ya habían salido en el sorteo de `curvas/`).
+
+![Prueba con varios pulsos](prueba_multiples.png)
+
+Donde el agente dice que su conteo es seguro:
+
+| Pregunta | Resultado |
+|---|---|
+| ¿Ve que hay varios pulsos, si están a 8 puntos o más? | 10 de 11 |
+| ¿Los cuenta exacto y cada uno en su sitio? | 6 de 11 |
+| ¿Junta en uno los que están a menos de 8 puntos? | 11 de 12 |
+| ¿Dice "varios" cuando hay uno solo? (error) | 2 de 36 |
+
+Donde el agente avisa "conteo poco seguro", dice "varios" por error en 21 de 56: el aviso hay que respetarlo.
+
+- Cambios después de ver los datos: 2 de los 41 archivos tienen puntos de 1.97 ms en vez de 0.983, así que la regla pasó de 8 ms a 8 puntos
+  (con la original: 10 de 12 y 5 de 12), y se agregó la prueba de posición.
+- **Corrección:** una versión anterior decía que el agente acertaba los 3 subpulsos de FRB20181119D. El número coincide, pero los picos no están donde dice el catálogo.
+- Fallas típicas: pierde un pulso con menos del 30% de la altura del mayor (FRB20181226B) y parte en varios un pulso ancho y ruidoso (FRB20181119D).
 
 ## Límites
 - El motor cuenta picos por encima del 30% del máximo. Eso depende también de la fuerza, así que los dos instrumentos no son independientes.
@@ -55,6 +73,6 @@ Con 99 estallidos al azar (semilla 2026) y 5% de falsas alarmas:
 
 ## Archivos
 `motor_roseta.py` motor de Wilmer Espinoza · `agente_raw.py` agente · `frb_takens.py` medidas de Takens ·
-`bajar_chime.py` baja datos reales (unos 7 GB de tráfico, guarda solo las curvas) · `curvas/` 99 curvas ya listas
+`bajar_chime.py` baja datos reales (unos 7 GB de tráfico, guarda solo las curvas) · `curvas/` 99 curvas al azar · `curvas_multiples/` los 41 con varios subpulsos
 
 Datos: CHIME/FRB Collaboration (2021), ApJS 257, 59, doi:10.11570/21.0007 · Catálogo 2 (2026), arXiv:2601.09399, doi:10.11570/25.0066
