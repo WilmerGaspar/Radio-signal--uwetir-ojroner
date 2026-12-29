@@ -21,3 +21,13 @@ Se analizan los que tengan fuerza >= 15.
 
 **Corrección del eje (antes de mirar ningún resultado).** Las bandas salían con las frecuencias al revés. Se descubrió comparando con la
 frecuencia del pico (`peak_freq`) del catálogo oficial, y se corrigió en el programa y en los 27 archivos ya bajados.
+
+## H4: la recta del eco (escrita después de H1-H3, antes de medirla en los estallidos nuevos)
+Un eco puro baja como e^(-t/tau). En la figura de Takens eso es una **recta que pasa por el origen**, con pendiente e^(-2 dt/tau):
+el ángulo de la recta dice cuánto dura el eco. Exploración en 16 estallidos ya vistos (`curvas/`): rho 0.81 con el eco oficial.
+
+**Medida congelada.** Pendiente = suma x(t+2) / suma x(t) en los 15 puntos que siguen al pico (es la recta del origen al centro de los puntos de bajada).
+tau geométrico = -2 dt / ln(pendiente). Datos: los estallidos de `curvas_bandas/` con fuerza >= 15 y eco oficial >= 2 ms, donde esta medida no se ha hecho.
+
+- **H4.** El tau geométrico crece con el eco oficial: Spearman > 0.6, y distinto de cero al 1%.
+- Se espera que los ecos cortos salgan de más, porque el pulso tiene su propio ancho.
