@@ -21,6 +21,10 @@ def brillo(S):
     for m in (5, 7, 10, 15, 20, 30): q = F[F >= m]; a = len(q) / np.log(q / m).sum(); out[m] = dict(n=len(q), exponente=-float(a), err=float(a / np.sqrt(len(q))))
     return out, np.sort(F)
 
+def revuelta(a):            # control agregado despues: las mismas bandas con las frecuencias revueltas
+    n, tau, k = a; z = np.load(f"curvas_bandas/{n}.npz"); B = z["bandas"].astype(float); ok = [i for i in range(8) if np.isfinite(B[i]).all() and fuerza(B[i], "intensidad") >= 8]
+    C = np.full_like(B, np.nan); C[ok] = B[np.random.default_rng(k).permutation(ok)]; e = ajustar_eco(C, float(z["dt_ms"]), tau); return e["alfa"] if e else float("nan")
+
 if __name__ == "__main__":
     S = leer_catalogo(); fs = [f for f in (f"curvas_bandas/{q[1].split('_')[0]}.npz" for q in lista()[:N_CONF]) if os.path.exists(f)]; A = [(f, num(S[os.path.basename(f)[:-4]][0], "scat_time") * 1e3, num(S[os.path.basename(f)[:-4]][0], "scat_time_err")) for f in fs]
     with Pool(4) as p: T = p.map(uno, A, chunksize=2)
@@ -32,5 +36,10 @@ if __name__ == "__main__":
     q = np.random.default_rng(0); 
     for nm, m in (("todos", er > 0), ("bien medidos (error < 1)", er < 1)):
         a = al[m]; bs = np.median(a[q.integers(0, len(a), (4000, len(a)))], 1); out["H3 " + nm] = dict(n=len(a), mediana=float(np.median(a)), ic95=[float(t) for t in np.quantile(bs, [.025, .975])]); print("H3", nm, out["H3 " + nm], "cuartiles", np.percentile(a, [25, 75]).round(2))
+    with Pool(4) as p: Q = p.map(revuelta, [(d["nombre"], d["tau_oficial"], 100 * j + i) for j in range(6) for i, d in enumerate(E)], chunksize=1)
+    out["H3 frecuencias revueltas"] = float(np.nanmedian(Q)); print("H3 con frecuencias revueltas", out["H3 frecuencias revueltas"])
+    # comparacion con Pushchino: FRB 20190203, 211 ms a 110.25 MHz (arXiv:2410.13561). El eco del catalogo esta dado a 400.2 MHz.
+    U = [R[0] for R in S.values() if R[0]["catalog1_flag"] == "1" and len(R) == 1]; t6 = np.array([num(r, "scat_time") for r in U if num(r, "scat_time") > 0 and num(r, "scat_time_err") > 0]) * 1e3 * (400.2 / 600) ** 4; p6 = 211 * (110.25 / 600) ** 4
+    out["pushchino"] = dict(n=len(t6), mediana600=float(np.median(t6)), mediana110_s=float(np.median(t6) * (600 / 110.25) ** 4 / 1e3), frb20190203_600=p6, fraccion_mas_eco=float((t6 > p6).mean())); print(out["pushchino"])
     out["brillo"], _ = brillo(S); print({k: (round(b["exponente"], 2), round(b["err"], 2)) for k, b in out["brillo"].items()})
     json.dump(dict(resumen=out, estallidos=T), open("confirmacion.json", "w"), indent=1)

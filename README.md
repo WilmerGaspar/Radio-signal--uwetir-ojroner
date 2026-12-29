@@ -10,6 +10,29 @@ El agente recibe una señal cruda y sigue un ciclo escrito a mano, sin framework
 
 ![Ejemplo](ejemplos/demo_murcielago_agente.png)
 
+## Tres leyes en los estallidos de radio
+![Los estallidos de radio llegan con eco](tres_leyes.png)
+
+Pregunta: ¿qué matemática siguen estas señales y qué dice de lo que pasa allá? Las leyes 1 y 2 se escribieron en [HIPOTESIS.md](HIPOTESIS.md)
+**antes de bajar** los datos de confirmación (97 estallidos nuevos; 70 con señal suficiente).
+
+| Ley | Resultado | Control |
+|---|---|---|
+| 1. Suben de golpe y bajan despacio (la figura de Takens se carga a un lado de la diagonal) | 52 de 70 (p = 0.00003) | al revés 18, solo ruido 34, pulsos simétricos 38, de 70 |
+| 1b. Más eco oficial, más flecha | rho 0.31, p = 0.004 | |
+| 2. El eco crece al bajar la frecuencia como una potencia de -4 | mediana -4.0 (95%: -4.2 a -3.5), 15 estallidos | frecuencias revueltas: 0.0 |
+| 3. El número cae con el brillo como una potencia de -1.5 | -1.53 ± 0.08, 407 estallidos | no estaba escrita de antemano |
+
+**Qué pasa allá:** un destello muy corto cruza nubes de plasma; las ondas que dan un rodeo llegan tarde y dejan un eco. Las fuentes llenan el espacio más o menos parejo.
+
+**Lo que hay que saber:**
+- Las leyes ya se conocían. La flecha es, por álgebra y salvo los bordes, la función de asimetría de Stinebring y Cordes (1981) para púlsares.
+- La ley 2 solo se pudo medir en 15 de los 29 estallidos con eco; FRB20190228A no cuadra (-2.05 ± 0.29).
+- En la ley 3 el corte de brillo (10 Jy ms) se escogió viendo los datos; con corte 5 sale -1.32. Las fluencias de CHIME son mínimos.
+- Tres archivos de los 100 no traen la curva calibrada y quedaron fuera.
+
+Repetirlo: `bajar_bandas.py` (baja), `confirmar.py` (prueba), `leyes.py` (medidor y su calibración), `pagina.py` (dibujos y página).
+
 ## Uso
     pip install numpy scipy matplotlib h5py ripser
     python agente_raw.py --demo              # señal de murciélago del motor
