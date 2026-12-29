@@ -3,6 +3,7 @@ import html, json, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from leyes import *
 from confirmar import brillo
+from recta import pendiente
 C = json.load(open("confirmacion.json")); R = C["resumen"]; T = [d for d in C["estallidos"] if d["fuerza"] >= 15]; E = sorted([d for d in T if d.get("eco")], key=lambda d: d["eco"]["alfa"])
 p = max([d for d in E if d["eco"]["bandas"] == 8], key=lambda d: d["eco"]["tau600"])          # el de eco mas largo visto en las 8 bandas
 z = np.load(f"curvas_bandas/{p['nombre']}.npz"); x = z["x"]; pk = pico(x); dt = float(z["dt_ms"]); B = z["bandas"].astype(float); e = p["eco"]
@@ -20,6 +21,11 @@ D = dict(nombre=p["nombre"], dt=dt, flecha=round(p["flecha"], 2), x=[round(float
     h2=[[round(d["tau_oficial"], 2) if d["tau_oficial"] == d["tau_oficial"] else 0, round(d["flecha"], 2), d["nombre"]] for d in T],
     B=[dict(nu=int(n), d=[round(float(q), 2) for q in y], m=[round(float(q), 2) for q in m]) for n, y, m in BA],
     alfas=[dict(n=d["nombre"], a=round(d["eco"]["alfa"], 2), e=round(d["eco"]["err"], 2)) for d in E], push=round(P["frb20190203_600"], 4), logn=logn, corte=10, nA=int((F >= 10).sum()))
+Q = json.load(open("recta.json")); SP = json.load(open("segundo_pulso.json")); G = []
+for d in T:
+    y = np.load(f"curvas_bandas/{d['nombre']}.npz")["x"]; q = pico(y); t = d["tau_oficial"]; con_eco = t > 0
+    G.append((t if con_eco else -1 / (1 + y[q - 6:q + 7].sum() / y[q]), dict(n=d["nombre"], t=round(t * (400.2 / 600) ** 4, 2) if con_eco else 0, y=[round(float(u), 2) for u in y[q - 12:q + 34] / y[q - 2:q + 3].max()])))
+D.update(ancho=round(max(e["ancho"], dt / 2), 2), pend=round(float(pendiente(x, pk)), 3), recta=[[round(q["tau600"], 2), round(q["tau_geo"], 2), q["nombre"]] for q in Q["estallidos"]], gal=[v for _, v in sorted(G, key=lambda q: q[0])], hid={k: SP[k] for k in ("nombre", "dt_ms", "curva", "otros")})
 sp = lambda es, en: f'<span data-en="{html.escape(en)}">{es}</span>'
 paper = '<a href="https://arxiv.org/abs/2410.13561">arXiv:2410.13561</a>'
 rho, ph = R["H2"]["rho"], R["H2"]["p"]; con, sin = R["con eco oficial"], R["sin eco oficial"]; raro = max(E, key=lambda d: abs(d["eco"]["alfa"] + 4) / d["eco"]["err"])
@@ -33,6 +39,19 @@ rep = {
               f"The Pushchino group measured 211 ms for FRB 20190203 at 111 MHz ({paper}). Carried to 600 MHz with the −4 law that is {P['frb20190203_600']:.2f} ms, shorter than {P['fraccion_mas_eco']*100:.0f}% of the {P['n']} CHIME bursts with a measured echo. The typical CHIME echo would last about {P['mediana110_s']:.0f} seconds at Pushchino."),
  "b": f2(br[10]["exponente"]),
  "h4es": sp(f"es lo que sale (± {br[10]['err']:.2f}) con los {br[10]['n']} estallidos más brillantes de la tabla oficial. Los débiles se quedan cortos porque al telescopio se le escapan.", f"is what we get (± {br[10]['err']:.2f}) from the {br[10]['n']} brightest bursts in the official table. The faint ones fall short because the telescope misses many of them."),
+ "rectaes": sp(f"Escribimos la regla antes de probarla en {Q['resumen']['n']} estallidos. El ángulo los ordena casi igual que la medida oficial: <b>{Q['resumen']['rho']:.2f}</b>, donde 1 es perfecto. Los ecos cortos salen de más, porque el pulso tiene su propio ancho.",
+               f"We wrote the rule before testing it on {Q['resumen']['n']} bursts. The angle ranks them almost exactly as the official measurement does: <b>{Q['resumen']['rho']:.2f}</b>, where 1 is perfect. Short echoes come out too long, because the pulse has its own width."),
+ "pulsoes": sp(f"La tabla oficial (Catálogo 2) trae a {SP['nombre']} como un solo pulso. En la curva se ve otro {SP['retraso_ms']:.0f} milésimas de segundo después, con el {SP['altura']*100:.0f}% de la altura del primero y {SP['veces_ruido']:.0f} veces el ruido. A los otros {SP['comparados']} estallidos muy fuertes y sin eco no les pasa.",
+               f"The official table (Catalog 2) lists {SP['nombre']} as a single pulse. The curve shows another one {SP['retraso_ms']:.0f} thousandths of a second later, {SP['altura']*100:.0f}% as high as the first and {SP['veces_ruido']:.0f} times the noise. The other {SP['comparados']} very strong bursts with no echo do not show it."),
+ "pulsonota": sp("Llega a la vez en notas graves y agudas, así que no parece eco. Es un candidato: salió mirando las figuras, no estaba previsto, y falta que alguien lo confirme con datos más finos.",
+                 "It arrives at the same time in low and high notes, so it does not look like an echo. It is a candidate: we came across it while looking at the figures, it was not predicted, and someone needs to confirm it with finer data."),
+ "lean": "".join(f"<li data-en=\"{html.escape(b)}\">{a}</li>" for a, b in [
+  ("Al pasar el tiempo al revés, la flecha cambia de signo exactamente.", "Running time backwards flips the sign of the arrow exactly."),
+  ("La flecha, antes de normalizar, es 3 veces la función de asimetría de los púlsares, más los bordes de la ventana.", "Before normalising, the arrow is 3 times the pulsar skewness function, plus the edges of the window."),
+  ("Si las fuentes llenan el espacio parejo, la cuenta cae con el brillo a la −1.5.", "If the sources fill space evenly, the count falls as brightness to the −1.5."),
+  ("Un eco puro cae en una recta que pasa por el origen.", "A pure echo falls on a straight line through the origin."),
+  (f"Contando con números exactos, {R['flecha']['positivos']} de los {R['usados']} estallidos tienen flecha positiva.", f"Counting with exact numbers, {R['flecha']['positivos']} of the {R['usados']} bursts have a positive arrow."),
+  ("Lean certifica el plano, no la pieza: que los estallidos cumplan las leyes lo dicen las mediciones.", "Lean certifies the drawing, not the part: whether real bursts obey the laws is up to the measurements.")]),
  "limites": "".join(f"<li data-en=\"{html.escape(b)}\">{a}</li>" for a, b in [
   ("Las leyes ya se conocían. El eco de −4 es teoría de plasmas y el −1.5 es geometría del espacio. Nuestra flecha en la figura de Takens es, por álgebra, casi la misma función de asimetría que Stinebring y Cordes usaron en púlsares en 1981.", "The laws were already known. The −4 echo is plasma theory and −1.5 is the geometry of space. Our arrow in the Takens figure is, by algebra, almost the same skewness function that Stinebring and Cordes used on pulsars in 1981."),
   ("Lo nuestro es el camino: llegar a ellas desde la geometría, con las leyes 1 y 2 escritas antes de bajar los datos. En una búsqueda corta no encontramos a nadie que lo hiciera así con estos estallidos.", "Our part is the route: reaching them from geometry, with laws 1 and 2 written down before downloading the data. In a short search we found nobody who had done it this way with these bursts."),

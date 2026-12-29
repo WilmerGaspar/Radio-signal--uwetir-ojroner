@@ -16,7 +16,8 @@ def centro(v): i = np.arange(2, 8); return (i * v[2:8]).sum() / v[2:8].sum()
 M = {}
 for k, s in (("graves", slice(0, 4)), ("agudas", slice(4, 8))): y = B[s].sum(0); b = [centro(y[p:p + 10] + rng.choice(off(y, p), 10)) for _ in range(4000)]; M[k] = dict(centro_ms=float(centro(y[p:p + 10]) * dt), err_ms=float(np.std(b) * dt)); M[k + "_y"] = y[p - 6:p + 22]
 R = dict(nombre=NOM, retraso_ms=round(3 * dt, 2), altura=round(float(x[p + 3] / x[p]), 3), veces_ruido=round(float(x[p + 3] / off(x, p).std()), 1), graves=M["graves"], agudas=M["agudas"], comparados=len(O), mayor_en_los_otros=round(max(float(v[9]) for v in O.values()), 3))
-print(json.dumps(R)); json.dump(R, open("segundo_pulso.json", "w"), indent=1)
+print(json.dumps(R)); rd = lambda v: [round(float(q), 3) for q in v]
+json.dump(dict(R, dt_ms=dt, curva=rd(x[p - 6:p + 22] / x[p]), otros={n: rd(v) for n, v in O.items()}), open("segundo_pulso.json", "w"))
 plt.rcParams.update({"font.family": "Inter", "font.size": 12, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT, "axes.edgecolor": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "xtick.major.size": 0, "ytick.major.size": 0})
 fig, A = plt.subplots(1, 3, figsize=(15, 6.3)); fig.subplots_adjust(left=.03, right=.985, top=.69, bottom=.12, wspace=.12); t = np.arange(-6, 22) * dt; w = x[p - 6:p + 22] / x[p]
 fig.text(.02, .93, f"Un pulso escondido detrás de {NOM}", fontsize=25, weight="bold"); fig.text(.02, .877, "Candidato: la tabla oficial (Catálogo 2) lo trae como un solo pulso", fontsize=14, color=SOFT)
