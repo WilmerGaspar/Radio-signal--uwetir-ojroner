@@ -1,0 +1,11 @@
+name = "leyes"
+defaultTargets = ["Leyes", "Datos", "Conteo"]
+
+[[lean_lib]]
+name = "Leyes"
+
+[[lean_lib]]
+name = "Datos"
+
+[[lean_lib]]
+name = "Conteo"

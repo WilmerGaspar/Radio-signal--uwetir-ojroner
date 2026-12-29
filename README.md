@@ -33,6 +33,42 @@ Pregunta: ¿qué matemática siguen estas señales y qué dice de lo que pasa al
 
 Repetirlo: `bajar_bandas.py` (baja), `confirmar.py` (prueba), `leyes.py` (medidor y su calibración), `pagina.py` (dibujos y página).
 
+## La geometría del eco
+![El eco dibuja una línea recta](recta_del_eco.png)
+
+Un eco puro baja como e^(-t/tau). En la figura de Takens eso es una **recta que sale del origen**, y su ángulo dice cuánto dura el eco.
+La regla se escribió antes (H4 en [HIPOTESIS.md](HIPOTESIS.md)) y se probó en 29 estallidos nuevos: el eco sacado del ángulo y el oficial
+van en el mismo orden (rho 0.92; 95%: 0.80 a 0.97). Con la señal al revés, 0.46. Los ecos cortos salen de más, porque el pulso tiene su propio ancho.
+
+![Setenta estallidos, setenta figuras](galeria_figuras.png)
+
+![Recreación del destello](animacion_eco.gif)
+
+El anillo de la izquierda es una **recreación calculada**, no una foto: supone una sola nube delgada y usa el eco medido de FRB20180817A con la ley de -4.
+El tamaño en el cielo no se conoce y el grosor del anillo es de dibujo. La señal y la figura sí son los datos reales.
+
+### Un candidato: segundo pulso en FRB20181104C
+![Segundo pulso](segundo_pulso.png)
+
+La tabla del Catálogo 2 lo trae como un solo pulso, sin eco. En la curva hay otro, 2.95 ms después, con el 18% de la altura y 14 veces el ruido.
+No aparece en los otros 11 estallidos muy fuertes sin eco, y llega a la vez en frecuencias graves (3.68 ± 0.15 ms) y agudas (3.80 ± 0.16 ms), así que no parece eco.
+Se encontró mirando, no estaba previsto: falta que alguien lo confirme con datos de más resolución.
+
+## Lo que está demostrado en Lean 4 (`lean/`)
+Lean 4.37.1, sin Mathlib y sin huecos (`sorry`). Valen para cualquier anillo conmutativo.
+
+| Teorema | Dice |
+|---|---|
+| `flecha_alreves` | Al pasar el tiempo al revés, la flecha cambia de signo exactamente |
+| `flecha_parejo` | Un pulso simétrico tiene flecha cero |
+| `cubos_es_asimetria` | La flecha (sin normalizar) es 3 veces la función de asimetría de los púlsares, más los bordes |
+| `cuenta_escala`, `potencia_tres_medios` | Con fuentes repartidas parejo, el número cae como el brillo a la -3/2 |
+| `eco_recta` | Un eco puro cae en una recta por el origen, y su pendiente es suma de alturas entre suma de anchos |
+| `ley_1` | Con enteros exactos, 52 de las 70 ventanas tienen flecha positiva |
+
+Lean demuestra el álgebra y cuenta los datos guardados. **No** demuestra que la naturaleza cumpla las leyes: eso lo dicen las mediciones.
+Revisarlo: `cd lean && lake build`. Los datos exactos los escribe `exportar_lean.py`.
+
 ## Uso
     pip install numpy scipy matplotlib h5py ripser
     python agente_raw.py --demo              # señal de murciélago del motor

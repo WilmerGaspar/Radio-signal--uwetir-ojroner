@@ -1,0 +1,16 @@
+{
+ "nombre": "FRB20181104C",
+ "retraso_ms": 2.95,
+ "altura": 0.177,
+ "veces_ruido": 13.6,
+ "graves": {
+  "centro_ms": 3.680282853365913,
+  "err_ms": 0.15232286292192226
+ },
+ "agudas": {
+  "centro_ms": 3.7958592417846124,
+  "err_ms": 0.16165046356115378
+ },
+ "comparados": 11,
+ "mayor_en_los_otros": 0.084
+}
