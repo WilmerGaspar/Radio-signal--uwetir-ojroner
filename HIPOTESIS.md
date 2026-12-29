@@ -16,3 +16,5 @@ Se analizan los que tengan fuerza >= 15.
   Estallidos con eco oficial >= 2 ms; 8 bandas de 50 MHz; mediana de los exponentes con su intervalo.
 
 **Controles.** Curva invertida en el tiempo, ruido solo y pulsos simétricos simulados: deben dar mitad y mitad.
+
+**Ajuste de tamaño (con 15 archivos bajados y ninguno analizado).** El servidor va lento: se usan los primeros 100 del orden al azar, sin mirar resultados antes.
