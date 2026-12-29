@@ -1,0 +1,45 @@
+{
+ "veredicto": "SENAL",
+ "motivo": "los dos instrumentos coinciden; picos contados: 2",
+ "medida": {
+  "montaje": "intensidad",
+  "p_geometria": 0.0024937655860349127,
+  "p_fuerza": 0.0024937655860349127,
+  "fuerza": 16.383196442635533,
+  "picos_morse": 2,
+  "beta_0": 28,
+  "beta_1": 0,
+  "chi": 28,
+  "rugosidad": 2,
+  "pasa": 2,
+  "p_forma": 0.005,
+  "con_forma": true,
+  "conteo_seguro": true
+ },
+ "bitacora": [
+  {
+   "paso": "mirar",
+   "texto": "384 puntos, 0 vacios rellenados"
+  },
+  {
+   "paso": "elegir",
+   "texto": "sube 2.8 veces lo que baja: empiezo con montaje 'intensidad'",
+   "asimetria": 2.803516792757973
+  },
+  {
+   "paso": "medir",
+   "texto": "montaje 'intensidad': 2 picos y 0 agujeros (ruido tipico: 18 entre los dos); fuerza 16.4 (ruido tipico: 3.2)",
+   "montaje": "intensidad",
+   "p_geometria": 0.0024937655860349127,
+   "p_fuerza": 0.0024937655860349127
+  },
+  {
+   "paso": "control",
+   "texto": "al revolver los puntos la figura se deshace: el pulso tiene forma"
+  },
+  {
+   "paso": "decidir",
+   "texto": "SENAL: los dos instrumentos coinciden; picos contados: 2"
+  }
+ ]
+}

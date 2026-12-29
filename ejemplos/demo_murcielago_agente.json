@@ -1,0 +1,45 @@
+{
+ "veredicto": "SENAL",
+ "motivo": "los dos instrumentos coinciden; picos contados: 4",
+ "medida": {
+  "montaje": "onda",
+  "p_geometria": 0.004987531172069825,
+  "p_fuerza": 0.0024937655860349127,
+  "fuerza": 32.088950440286574,
+  "picos_morse": 4,
+  "beta_0": 1,
+  "beta_1": 3,
+  "chi": -2,
+  "rugosidad": 7,
+  "pasa": 2,
+  "p_forma": 0.005,
+  "con_forma": true,
+  "conteo_seguro": true
+ },
+ "bitacora": [
+  {
+   "paso": "mirar",
+   "texto": "1000 puntos, 0 vacios rellenados"
+  },
+  {
+   "paso": "elegir",
+   "texto": "sube 1.1 veces lo que baja: empiezo con montaje 'onda'",
+   "asimetria": 1.077967124401929
+  },
+  {
+   "paso": "medir",
+   "texto": "montaje 'onda': 4 picos y 3 agujeros (ruido tipico: 14 entre los dos); fuerza 32.1 (ruido tipico: 5.4)",
+   "montaje": "onda",
+   "p_geometria": 0.004987531172069825,
+   "p_fuerza": 0.0024937655860349127
+  },
+  {
+   "paso": "control",
+   "texto": "al revolver los puntos la figura se deshace: el pulso tiene forma"
+  },
+  {
+   "paso": "decidir",
+   "texto": "SENAL: los dos instrumentos coinciden; picos contados: 4"
+  }
+ ]
+}

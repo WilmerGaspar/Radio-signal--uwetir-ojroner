@@ -1,0 +1,1199 @@
+[
+ {
+  "nombre": "FRB20181119D",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 26.8,
+  "montaje": "intensidad",
+  "puntos": 3070,
+  "catalogo": 3,
+  "mjd": [
+   "58441.401872262984",
+   "58441.40187237464",
+   "58441.40187246366"
+  ]
+ },
+ {
+  "nombre": "FRB20181017A",
+  "veredicto": "SENAL",
+  "agente": 7,
+  "fuerza": 18.4,
+  "montaje": "onda",
+  "puntos": 3070,
+  "catalogo": 1,
+  "mjd": [
+   "58408.976521114106"
+  ]
+ },
+ {
+  "nombre": "FRB20190612A",
+  "veredicto": "SENAL",
+  "agente": 4,
+  "fuerza": 19.6,
+  "montaje": "intensidad",
+  "puntos": 1536,
+  "catalogo": 1,
+  "mjd": [
+   "58646.025690016795"
+  ]
+ },
+ {
+  "nombre": "FRB20190417B",
+  "veredicto": "SENAL",
+  "agente": 4,
+  "fuerza": 14.8,
+  "montaje": "intensidad",
+  "puntos": 1536,
+  "catalogo": 1,
+  "mjd": [
+   "58590.25158078886"
+  ]
+ },
+ {
+  "nombre": "FRB20181229B",
+  "veredicto": "SENAL",
+  "agente": 23,
+  "fuerza": 6.9,
+  "montaje": "intensidad",
+  "puntos": 1536,
+  "catalogo": 1,
+  "mjd": [
+   "58481.7249534255"
+  ]
+ },
+ {
+  "nombre": "FRB20190604C",
+  "veredicto": "SENAL",
+  "agente": 2,
+  "fuerza": 27.5,
+  "montaje": "intensidad",
+  "puntos": 1536,
+  "catalogo": 1,
+  "mjd": [
+   "58638.845609831464"
+  ]
+ },
+ {
+  "nombre": "FRB20190228B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 36.2,
+  "montaje": "intensidad",
+  "puntos": 1536,
+  "catalogo": 1,
+  "mjd": [
+   "58542.53106436512"
+  ]
+ },
+ {
+  "nombre": "FRB20190527A",
+  "veredicto": "SENAL",
+  "agente": 7,
+  "fuerza": 10.7,
+  "montaje": "onda",
+  "puntos": 1536,
+  "catalogo": 2,
+  "mjd": [
+   "58630.68620050302",
+   "58630.686200720826"
+  ]
+ },
+ {
+  "nombre": "FRB20190517B",
+  "veredicto": "SENAL",
+  "agente": 7,
+  "fuerza": 9.4,
+  "montaje": "onda",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58620.85667769164"
+  ]
+ },
+ {
+  "nombre": "FRB20181230E",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.2,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58482.859306845094"
+  ]
+ },
+ {
+  "nombre": "FRB20190625E",
+  "veredicto": "SENAL",
+  "agente": 5,
+  "fuerza": 8.4,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 3,
+  "mjd": [
+   "58659.7387355582",
+   "58659.73873564067",
+   "58659.73873587615"
+  ]
+ },
+ {
+  "nombre": "FRB20190219B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 27.8,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58533.60210880417"
+  ]
+ },
+ {
+  "nombre": "FRB20181104B",
+  "veredicto": "SENAL",
+  "agente": 10,
+  "fuerza": 8.4,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58426.296547609534"
+  ]
+ },
+ {
+  "nombre": "FRB20190410A",
+  "veredicto": "SENAL",
+  "agente": 8,
+  "fuerza": 9.1,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58583.513759900015"
+  ]
+ },
+ {
+  "nombre": "FRB20181017B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 11.8,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58408.92979514858"
+  ]
+ },
+ {
+  "nombre": "FRB20190217B",
+  "veredicto": "SENAL",
+  "agente": 6,
+  "fuerza": 14.8,
+  "montaje": "onda",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58531.98568281173"
+  ]
+ },
+ {
+  "nombre": "FRB20190317C",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 12.9,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58559.19933453072"
+  ]
+ },
+ {
+  "nombre": "FRB20190124E",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 14.5,
+  "montaje": "intensidad",
+  "puntos": 768,
+  "catalogo": 1,
+  "mjd": [
+   "58507.81726224354"
+  ]
+ },
+ {
+  "nombre": "FRB20190606B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 22.1,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58640.93030419675"
+  ]
+ },
+ {
+  "nombre": "FRB20190125B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 19.6,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58508.6275442938"
+  ]
+ },
+ {
+  "nombre": "FRB20190601A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.7,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58635.17060036197"
+  ]
+ },
+ {
+  "nombre": "FRB20190206A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 19.3,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58520.632920734315"
+  ]
+ },
+ {
+  "nombre": "FRB20180917B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 14.5,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58378.00620130233"
+  ]
+ },
+ {
+  "nombre": "FRB20190213A",
+  "veredicto": "SENAL",
+  "agente": 7,
+  "fuerza": 8.5,
+  "montaje": "onda",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58527.029475821255"
+  ]
+ },
+ {
+  "nombre": "FRB20181019A",
+  "veredicto": "SENAL",
+  "agente": 2,
+  "fuerza": 16.4,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 2,
+  "mjd": [
+   "58410.34262449633",
+   "58410.34262523399"
+  ]
+ },
+ {
+  "nombre": "FRB20190701D",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 25.4,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58665.87092472588"
+  ]
+ },
+ {
+  "nombre": "FRB20180911C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 10.9,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58372.54116277198"
+  ]
+ },
+ {
+  "nombre": "FRB20181221A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 20.5,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58473.724019690446"
+  ]
+ },
+ {
+  "nombre": "FRB20190323D",
+  "veredicto": "DUDOSA",
+  "agente": 10,
+  "fuerza": 5.9,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58565.99129684968"
+  ]
+ },
+ {
+  "nombre": "FRB20190303A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.5,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58545.46200061514"
+  ]
+ },
+ {
+  "nombre": "FRB20190319A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 19.8,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58561.1569657835"
+  ]
+ },
+ {
+  "nombre": "FRB20180919A",
+  "veredicto": "DUDOSA",
+  "agente": 6,
+  "fuerza": 6.2,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58380.52513733837"
+  ]
+ },
+ {
+  "nombre": "FRB20190209A",
+  "veredicto": "SENAL",
+  "agente": 2,
+  "fuerza": 9.0,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58523.34746553404"
+  ]
+ },
+ {
+  "nombre": "FRB20190121A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 35.1,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58504.98159142502"
+  ]
+ },
+ {
+  "nombre": "FRB20190519C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 11.1,
+  "montaje": "intensidad",
+  "puntos": 384,
+  "catalogo": 1,
+  "mjd": [
+   "58622.757525436675"
+  ]
+ },
+ {
+  "nombre": "FRB20190410B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58583.5193567289"
+  ]
+ },
+ {
+  "nombre": "FRB20190317E",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58559.61171822538"
+  ]
+ },
+ {
+  "nombre": "FRB20181221B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58473.94143933245"
+  ]
+ },
+ {
+  "nombre": "FRB20190628B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 10.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58662.24780819645"
+  ]
+ },
+ {
+  "nombre": "FRB20190619B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 16.7,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58653.24015755093"
+  ]
+ },
+ {
+  "nombre": "FRB20180918A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 17.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58379.17462157549"
+  ]
+ },
+ {
+  "nombre": "FRB20180916C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 9.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58377.643298910574"
+  ]
+ },
+ {
+  "nombre": "FRB20190403A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 10.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58576.10937638727"
+  ]
+ },
+ {
+  "nombre": "FRB20181227A",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 9.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58479.15604409329"
+  ]
+ },
+ {
+  "nombre": "FRB20190617A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 53.5,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58651.09212489107"
+  ]
+ },
+ {
+  "nombre": "FRB20190202A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 137.5,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58516.9195391615"
+  ]
+ },
+ {
+  "nombre": "FRB20190323B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 62.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58565.36315008256"
+  ]
+ },
+ {
+  "nombre": "FRB20190520A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 11.7,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58623.43406785588"
+  ]
+ },
+ {
+  "nombre": "FRB20181027A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.9,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58418.59861726533"
+  ]
+ },
+ {
+  "nombre": "FRB20181118A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 11.2,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58440.23378723672"
+  ]
+ },
+ {
+  "nombre": "FRB20190118A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 67.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58501.70991105093"
+  ]
+ },
+ {
+  "nombre": "FRB20190604E",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 10.2,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58638.28877138009"
+  ]
+ },
+ {
+  "nombre": "FRB20181126A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 36.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58448.87558304049"
+  ]
+ },
+ {
+  "nombre": "FRB20190403D",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 9.5,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58576.72776569141"
+  ]
+ },
+ {
+  "nombre": "FRB20190609A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 13.5,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 2,
+  "mjd": [
+   "58643.11530258616",
+   "58643.115302673126"
+  ]
+ },
+ {
+  "nombre": "FRB20190420A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 14.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58593.051988804276"
+  ]
+ },
+ {
+  "nombre": "FRB20181116B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 11.7,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58438.82354513297"
+  ]
+ },
+ {
+  "nombre": "FRB20181222B",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 9.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58474.329597669086"
+  ]
+ },
+ {
+  "nombre": "FRB20190304A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 17.8,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58546.22791032558"
+  ]
+ },
+ {
+  "nombre": "FRB20181022D",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 26.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58413.74564878452"
+  ]
+ },
+ {
+  "nombre": "FRB20190223A",
+  "veredicto": "SENAL",
+  "agente": 2,
+  "fuerza": 6.9,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58537.15022460179"
+  ]
+ },
+ {
+  "nombre": "FRB20181022C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 8.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58413.144455895665"
+  ]
+ },
+ {
+  "nombre": "FRB20190608A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 10.0,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58642.62028092454"
+  ]
+ },
+ {
+  "nombre": "FRB20181013A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 24.8,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58404.00312569697"
+  ]
+ },
+ {
+  "nombre": "FRB20180921A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 7.8,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58382.412534045"
+  ]
+ },
+ {
+  "nombre": "FRB20190218C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 65.8,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58532.84734982642"
+  ]
+ },
+ {
+  "nombre": "FRB20180909A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 12.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58370.705980137136"
+  ]
+ },
+ {
+  "nombre": "FRB20190106A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 6.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58489.10359580722"
+  ]
+ },
+ {
+  "nombre": "FRB20190323A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 11.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58565.14442478884"
+  ]
+ },
+ {
+  "nombre": "FRB20181228A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 11.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58480.08520517264"
+  ]
+ },
+ {
+  "nombre": "FRB20190529A",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 5.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58632.837488169265"
+  ]
+ },
+ {
+  "nombre": "FRB20190213B",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 9.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 2,
+  "mjd": [
+   "58527.714962032915",
+   "58527.71496223823"
+  ]
+ },
+ {
+  "nombre": "FRB20181022E",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 9.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58413.85934808109"
+  ]
+ },
+ {
+  "nombre": "FRB20190603A",
+  "veredicto": "DUDOSA",
+  "agente": 7,
+  "fuerza": 5.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58637.71485446991"
+  ]
+ },
+ {
+  "nombre": "FRB20190222C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 10.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58536.573605298494"
+  ]
+ },
+ {
+  "nombre": "FRB20181231C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 17.8,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58483.60854316601"
+  ]
+ },
+ {
+  "nombre": "FRB20181214B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 8.0,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58466.48635355582"
+  ]
+ },
+ {
+  "nombre": "FRB20190304B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 17.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58546.453485308586"
+  ]
+ },
+ {
+  "nombre": "FRB20181013E",
+  "veredicto": "SENAL",
+  "agente": 3,
+  "fuerza": 5.8,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58404.12248534293"
+  ]
+ },
+ {
+  "nombre": "FRB20190417C",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 73.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58590.89044733249"
+  ]
+ },
+ {
+  "nombre": "FRB20181014B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 21.8,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58405.489948254195"
+  ]
+ },
+ {
+  "nombre": "FRB20190104A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 14.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 2,
+  "mjd": [
+   "58487.242756562184",
+   "58487.24275665421"
+  ]
+ },
+ {
+  "nombre": "FRB20180923D",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 38.5,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58384.7964308246"
+  ]
+ },
+ {
+  "nombre": "FRB20180729B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 13.0,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58328.72803203454"
+  ]
+ },
+ {
+  "nombre": "FRB20180916B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 20.9,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58377.42731249479"
+  ]
+ },
+ {
+  "nombre": "FRB20190126A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 15.6,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58509.0644134385"
+  ]
+ },
+ {
+  "nombre": "FRB20190128D",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 6.9,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58511.767055416756"
+  ]
+ },
+ {
+  "nombre": "FRB20190205A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 10.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58519.894670506896"
+  ]
+ },
+ {
+  "nombre": "FRB20190419B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 18.3,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58592.94339507907"
+  ]
+ },
+ {
+  "nombre": "FRB20181130A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 17.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58452.12719432107"
+  ]
+ },
+ {
+  "nombre": "FRB20180729A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 136.1,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58328.03356500689"
+  ]
+ },
+ {
+  "nombre": "FRB20190621D",
+  "veredicto": "SENAL",
+  "agente": 2,
+  "fuerza": 10.7,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58655.34370793605"
+  ]
+ },
+ {
+  "nombre": "FRB20180923C",
+  "veredicto": "SENAL",
+  "agente": 2,
+  "fuerza": 9.0,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58384.991256154695"
+  ]
+ },
+ {
+  "nombre": "FRB20190102A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 16.2,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58485.07585425329"
+  ]
+ },
+ {
+  "nombre": "FRB20180810B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 41.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58340.94495340743"
+  ]
+ },
+ {
+  "nombre": "FRB20190519H",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 23.4,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58622.64856477773"
+  ]
+ },
+ {
+  "nombre": "FRB20190426A",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 17.2,
+  "montaje": "intensidad",
+  "puntos": 192,
+  "catalogo": 1,
+  "mjd": [
+   "58599.06118407215"
+  ]
+ },
+ {
+  "nombre": "FRB20181213C",
+  "veredicto": "DUDOSA",
+  "agente": 1,
+  "fuerza": 8.6,
+  "montaje": "intensidad",
+  "puntos": 96,
+  "catalogo": 1,
+  "mjd": [
+   "58465.708568992"
+  ]
+ },
+ {
+  "nombre": "FRB20190313B",
+  "veredicto": "SENAL",
+  "agente": 1,
+  "fuerza": 8.9,
+  "montaje": "intensidad",
+  "puntos": 96,
+  "catalogo": 1,
+  "mjd": [
+   "58555.13896376716"
+  ]
+ }
+]

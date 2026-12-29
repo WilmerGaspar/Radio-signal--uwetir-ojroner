@@ -1,0 +1,259 @@
+{
+ "umbral": {
+  "lazo": 0.8246141767501831,
+  "orden": 0.6269273001255431,
+  "clasico": 3.744545905735436
+ },
+ "resultados": [
+  {
+   "ancho_ms": 1,
+   "snr": 6,
+   "lazo": 0.0025,
+   "orden": 0.005,
+   "clasico": 0.99,
+   "lazo_barajado": 0.0025,
+   "orden_barajado": 0.0275,
+   "clasico_barajado": 0.965
+  },
+  {
+   "ancho_ms": 1,
+   "snr": 9,
+   "lazo": 0.0075,
+   "orden": 0.005,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0,
+   "orden_barajado": 0.08,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 1,
+   "snr": 12,
+   "lazo": 0.0,
+   "orden": 0.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.005,
+   "orden_barajado": 0.1,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 1,
+   "snr": 20,
+   "lazo": 0.0,
+   "orden": 0.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0025,
+   "orden_barajado": 0.16,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 1,
+   "snr": 40,
+   "lazo": 0.0,
+   "orden": 0.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0225,
+   "orden_barajado": 0.1825,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 3,
+   "snr": 6,
+   "lazo": 0.1725,
+   "orden": 0.2425,
+   "clasico": 0.99,
+   "lazo_barajado": 0.0075,
+   "orden_barajado": 0.005,
+   "clasico_barajado": 0.85
+  },
+  {
+   "ancho_ms": 3,
+   "snr": 9,
+   "lazo": 0.5775,
+   "orden": 0.77,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0125,
+   "orden_barajado": 0.0075,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 3,
+   "snr": 12,
+   "lazo": 0.8575,
+   "orden": 0.9875,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0125,
+   "orden_barajado": 0.015,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 3,
+   "snr": 20,
+   "lazo": 0.9925,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.03,
+   "orden_barajado": 0.025,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 3,
+   "snr": 40,
+   "lazo": 1.0,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0225,
+   "orden_barajado": 0.03,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 5,
+   "snr": 6,
+   "lazo": 0.08,
+   "orden": 0.3575,
+   "clasico": 0.9975,
+   "lazo_barajado": 0.005,
+   "orden_barajado": 0.0025,
+   "clasico_barajado": 0.7875
+  },
+  {
+   "ancho_ms": 5,
+   "snr": 9,
+   "lazo": 0.355,
+   "orden": 0.9475,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0175,
+   "orden_barajado": 0.0125,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 5,
+   "snr": 12,
+   "lazo": 0.675,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.03,
+   "orden_barajado": 0.01,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 5,
+   "snr": 20,
+   "lazo": 0.98,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.045,
+   "orden_barajado": 0.005,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 5,
+   "snr": 40,
+   "lazo": 1.0,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0525,
+   "orden_barajado": 0.02,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 10,
+   "snr": 6,
+   "lazo": 0.025,
+   "orden": 0.28,
+   "clasico": 0.995,
+   "lazo_barajado": 0.015,
+   "orden_barajado": 0.01,
+   "clasico_barajado": 0.8
+  },
+  {
+   "ancho_ms": 10,
+   "snr": 9,
+   "lazo": 0.06,
+   "orden": 0.7975,
+   "clasico": 1.0,
+   "lazo_barajado": 0.025,
+   "orden_barajado": 0.0025,
+   "clasico_barajado": 0.9975
+  },
+  {
+   "ancho_ms": 10,
+   "snr": 12,
+   "lazo": 0.1675,
+   "orden": 0.995,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0275,
+   "orden_barajado": 0.01,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 10,
+   "snr": 20,
+   "lazo": 0.6675,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.05,
+   "orden_barajado": 0.015,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 10,
+   "snr": 40,
+   "lazo": 0.9975,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.135,
+   "orden_barajado": 0.0125,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 20,
+   "snr": 6,
+   "lazo": 0.02,
+   "orden": 0.03,
+   "clasico": 0.995,
+   "lazo_barajado": 0.015,
+   "orden_barajado": 0.005,
+   "clasico_barajado": 0.9075
+  },
+  {
+   "ancho_ms": 20,
+   "snr": 9,
+   "lazo": 0.0275,
+   "orden": 0.12,
+   "clasico": 1.0,
+   "lazo_barajado": 0.02,
+   "orden_barajado": 0.0,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 20,
+   "snr": 12,
+   "lazo": 0.005,
+   "orden": 0.36,
+   "clasico": 1.0,
+   "lazo_barajado": 0.01,
+   "orden_barajado": 0.01,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 20,
+   "snr": 20,
+   "lazo": 0.03,
+   "orden": 0.975,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0325,
+   "orden_barajado": 0.005,
+   "clasico_barajado": 1.0
+  },
+  {
+   "ancho_ms": 20,
+   "snr": 40,
+   "lazo": 0.045,
+   "orden": 1.0,
+   "clasico": 1.0,
+   "lazo_barajado": 0.0575,
+   "orden_barajado": 0.0075,
+   "clasico_barajado": 1.0
+  }
+ ]
+}

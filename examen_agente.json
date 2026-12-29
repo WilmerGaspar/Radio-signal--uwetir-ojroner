@@ -1,0 +1,218 @@
+{
+ "estallido real": {
+  "n": 66,
+  "SENAL": 0.9545454545454546,
+  "DUDOSA": 0.045454545454545456,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.696969696969697,
+  "picos_bien": null
+ },
+ "estallido revuelto": {
+  "n": 66,
+  "SENAL": 0.42424242424242425,
+  "DUDOSA": 0.3939393939393939,
+  "RUIDO": 0.18181818181818182,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.0,
+  "picos_bien": null
+ },
+ "murcielago 8 dB": {
+  "n": 40,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "murcielago 4 dB": {
+  "n": 40,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "murcielago 0 dB": {
+  "n": 40,
+  "SENAL": 0.975,
+  "DUDOSA": 0.025,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.975,
+  "picos_bien": 0.02564102564102564
+ },
+ "murcielago -4 dB": {
+  "n": 40,
+  "SENAL": 0.5,
+  "DUDOSA": 0.5,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.5,
+  "picos_bien": 0.05
+ },
+ "murcielago -8 dB": {
+  "n": 40,
+  "SENAL": 0.075,
+  "DUDOSA": 0.25,
+  "RUIDO": 0.675,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.075,
+  "picos_bien": 0.0
+ },
+ "ruido real CHIME": {
+  "n": 145,
+  "SENAL": 0.0,
+  "DUDOSA": 0.020689655172413793,
+  "RUIDO": 0.9793103448275862,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.0,
+  "picos_bien": null
+ },
+ "ruido blanco": {
+  "n": 300,
+  "SENAL": 0.0,
+  "DUDOSA": 0.02,
+  "RUIDO": 0.98,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.0,
+  "picos_bien": null
+ },
+ "ruido con memoria 0.3": {
+  "n": 100,
+  "SENAL": 0.0,
+  "DUDOSA": 0.01,
+  "RUIDO": 0.99,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.0,
+  "picos_bien": null
+ },
+ "ruido con memoria 0.6": {
+  "n": 100,
+  "SENAL": 0.0,
+  "DUDOSA": 0.01,
+  "RUIDO": 0.75,
+  "NO CONFIABLE": 0.24,
+  "con_forma": 0.0,
+  "picos_bien": null
+ },
+ "ruido con memoria 0.9": {
+  "n": 100,
+  "SENAL": 0.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.12,
+  "NO CONFIABLE": 0.88,
+  "con_forma": 0.0,
+  "picos_bien": null
+ },
+ "1 pulsos S/N 8": {
+  "n": 25,
+  "SENAL": 0.88,
+  "DUDOSA": 0.12,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.8,
+  "picos_bien": 0.5
+ },
+ "1 pulsos S/N 15": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "1 pulsos S/N 30": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "2 pulsos S/N 8": {
+  "n": 25,
+  "SENAL": 0.96,
+  "DUDOSA": 0.04,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 0.96,
+  "picos_bien": 0.7083333333333334
+ },
+ "2 pulsos S/N 15": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "2 pulsos S/N 30": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "3 pulsos S/N 8": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 0.84
+ },
+ "3 pulsos S/N 15": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "3 pulsos S/N 30": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "4 pulsos S/N 8": {
+  "n": 25,
+  "SENAL": 0.28,
+  "DUDOSA": 0.68,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.04,
+  "con_forma": 0.28,
+  "picos_bien": 1.0
+ },
+ "4 pulsos S/N 15": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ },
+ "4 pulsos S/N 30": {
+  "n": 25,
+  "SENAL": 1.0,
+  "DUDOSA": 0.0,
+  "RUIDO": 0.0,
+  "NO CONFIABLE": 0.0,
+  "con_forma": 1.0,
+  "picos_bien": 1.0
+ }
+}
