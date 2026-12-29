@@ -18,3 +18,6 @@ Se analizan los que tengan fuerza >= 15.
 **Controles.** Curva invertida en el tiempo, ruido solo y pulsos simétricos simulados: deben dar mitad y mitad.
 
 **Ajuste de tamaño (con 15 archivos bajados y ninguno analizado).** El servidor va lento: se usan los primeros 100 del orden al azar, sin mirar resultados antes.
+
+**Corrección del eje (antes de mirar ningún resultado).** Las bandas salían con las frecuencias al revés. Se descubrió comparando con la
+frecuencia del pico (`peak_freq`) del catálogo oficial, y se corrigió en el programa y en los 27 archivos ya bajados.
