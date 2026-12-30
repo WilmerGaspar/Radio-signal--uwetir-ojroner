@@ -27,7 +27,7 @@ Pregunta: ¿qué matemática siguen estas señales y qué dice de lo que pasa al
 
 **Lo que hay que saber:**
 - Las leyes ya se conocían. La flecha es, por álgebra y salvo los bordes, la función de asimetría de Stinebring y Cordes (1981) para púlsares.
-- La ley 2 solo se pudo medir en 15 de los 29 estallidos con eco; FRB20190228A no cuadra (-2.05 ± 0.29).
+- La ley 2 solo se pudo medir en 15 de los 29 estallidos con eco; FRB20190228A se sale (-2.05 ± 0.29; con otro ajuste, -2.7 ± 0.6).
 - En la ley 3 el corte de brillo (10 Jy ms) se escogió viendo los datos; con corte 5 sale -1.32. Las fluencias de CHIME son mínimos.
 - Tres archivos de los 100 no traen la curva calibrada y quedaron fuera.
 
@@ -47,12 +47,22 @@ van en el mismo orden (rho 0.92; 95%: 0.80 a 0.97). Con la señal al revés, 0.4
 El anillo de la izquierda es una **recreación calculada**, no una foto: supone una sola nube delgada y usa el eco medido de FRB20180817A con la ley de -4.
 El tamaño en el cielo no se conoce y el grosor del anillo es de dibujo. La señal y la figura sí son los datos reales.
 
-### Un candidato: segundo pulso en FRB20181104C
+### Los dos pulsos de FRB20181104C
 ![Segundo pulso](segundo_pulso.png)
 
-La tabla del Catálogo 2 lo trae como un solo pulso, sin eco. En la curva hay otro, 2.95 ms después, con el 18% de la altura y 14 veces el ruido.
-No aparece en los otros 11 estallidos muy fuertes sin eco, y llega a la vez en frecuencias graves (3.68 ± 0.15 ms) y agudas (3.80 ± 0.16 ms), así que no parece eco.
-Se encontró mirando, no estaba previsto: falta que alguien lo confirme con datos de más resolución.
+**Corrección:** una versión anterior lo presentaba como candidato nuevo. No lo es: CHIME ya decía en 2021 que este estallido tiene dos picos distintos ([Catálogo 1, sección 3.3](https://arxiv.org/abs/2106.04352)).
+Lo encontramos mirando las figuras, sin saberlo. El segundo llega unos 3.5 ms después, con el 18% de la altura.
+Lo que sí conviene avisar: la tabla del Catálogo 2 lo trae como un solo pulso, y la curva ajustada ahí deja sin explicar el segundo por 12 veces el ruido.
+
+## La revisión (`revision.py`)
+![La revisión](revision.png)
+
+- **Pieza patrón:** FRB20210415C, medido por [Pop y otros (2026)](https://arxiv.org/abs/2610.34848): -3.95 ± 0.07 y -4.14 ± 0.08. Aquí: -4.00 ± 0.05 (`leyes.py`) y -4.04 ± 0.09 (`revision.py`).
+- **Ley 2 con un ajuste escrito aparte:** mediana -3.8 (de -4.6 a -3.2) en los mismos 15 estallidos. FRB20190228A pasa de -2.05 ± 0.29 a -2.7 ± 0.6: puede ser cosa del ajuste.
+- **Ley 1:** contada otra vez con otro código, 52 de 70. La distancia de 2 puntos estaba escrita de antemano; con 1 punto salen 44 y con 3 salen 58.
+- **Fermi:** los ejes del satélite calculados aquí coinciden con los que publica la NASA para un destello del mismo día (GRB190425089) dentro de 0.02 grados.
+- **Carbono:** el bulto de 3.3 a 3.4 micras sale en la galaxia y no en dos estrellas vecinas medidas igual.
+- **Qué es nuevo:** ningún fenómeno. Lo útil para otros es la medida libre del exponente en 15 estallidos, porque los catálogos de CHIME lo fijan en -4. Las subidas y bajadas de 536 estallidos de CHIME ya las midieron con otro método Jiang y otros (2025, doi:10.3847/1538-4357/adf4c7).
 
 ## ¿De qué estaba hecho lo que dio el golpe?
 Se buscó en archivos públicos con el estallido mejor ubicado de los 97: **FRB20190425A**. Su galaxia candidata es UGC 10667, a unos 450 millones de años luz
@@ -66,7 +76,7 @@ Se buscó en archivos públicos con el estallido mejor ubicado de los 97: **FRB2
   Neón y helio son solo indicios. La isla del argón queda pegada al borde del campo y no cuenta. Con estos mapas salen 1.5 estrellas nuevas por año, igual que lo publicado (1.5 ± 0.5).
 - **Dirección:** el centro de la posición de CHIME cae 35 segundos de arco al este del centro de la galaxia (unos 70 000 años luz), en la orilla o más afuera. En ese círculo SPHEREx no ve carbono.
 - **Partículas en el camino:** la medida de dispersión, 128.2, son 4 × 10^20 electrones por cada centímetro cuadrado. Entre un 30 y un 40% es de la Vía Láctea.
-- **Percolación:** se prenden las casillas de la más brillante a la más débil. El estallido cruza de 400 a 800 MHz con el 2.9% prendido; revuelto, hace falta el 58% (la teoría para puro ruido da 59.3%).
+- **Percolación:** se prenden las casillas de la más brillante a la más débil. El estallido cruza de 400 a 800 MHz con el 2.9% prendido; revuelto, hace falta el 58% (la teoría para puro ruido da 59.3%). El cuadro ya viene corregido por la dispersión; sin eso el estallido no cabría en él.
   La idea de detectar objetos así es de [Langovoy y Wittich](https://arxiv.org/abs/1102.4803).
 
 ![Percolación del estallido](percolacion_golpe.png)

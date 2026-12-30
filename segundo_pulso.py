@@ -1,5 +1,5 @@
 """FRB20181104C: un segundo pulso debil que la tabla del Catalogo 2 no trae (ahi figura como un solo pulso, sin eco).
-Se encontro mirando las figuras, no estaba escrito de antemano: es un CANDIDATO. Pruebas:
+NO ES NUEVO: CHIME ya decia en 2021 que tiene dos picos distintos (arXiv:2106.04352, sec. 3.3). Lo encontramos mirando las figuras, sin saberlo. Pruebas:
  1) contra el ruido del mismo archivo; 2) contra los demas estallidos muy fuertes sin eco (si fuera el aparato, se repetiria);
  3) frecuencias graves contra agudas (si fuera eco, en las graves llegaria mas tarde y mas ancho)."""
 import glob, json, os, numpy as np, matplotlib; matplotlib.use("Agg")
@@ -20,7 +20,7 @@ print(json.dumps(R)); rd = lambda v: [round(float(q), 3) for q in v]
 json.dump(dict(R, dt_ms=dt, curva=rd(x[p - 6:p + 22] / x[p]), otros={n: rd(v) for n, v in O.items()}), open("segundo_pulso.json", "w"))
 plt.rcParams.update({"font.family": "Inter", "font.size": 12, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT, "axes.edgecolor": INK, "axes.spines.top": False, "axes.spines.right": False, "axes.spines.left": False, "xtick.major.size": 0, "ytick.major.size": 0})
 fig, A = plt.subplots(1, 3, figsize=(15, 6.3)); fig.subplots_adjust(left=.03, right=.985, top=.69, bottom=.12, wspace=.12); t = np.arange(-6, 22) * dt; w = x[p - 6:p + 22] / x[p]
-fig.text(.02, .93, f"Un pulso escondido detrás de {NOM}", fontsize=25, weight="bold"); fig.text(.02, .877, "Candidato: la tabla oficial (Catálogo 2) lo trae como un solo pulso", fontsize=14, color=SOFT)
+fig.text(.02, .93, f"Los dos pulsos de {NOM}", fontsize=25, weight="bold"); fig.text(.02, .877, "CHIME ya lo reportó en 2021; su tabla nueva (Catálogo 2) lo trae como un solo pulso", fontsize=14, color=SOFT)
 for a, h, q in zip(A, ("1. Un segundo pulso, 3 milésimas después", "2. A los otros no les pasa", "3. No parece eco"), (f"Mide el {R['altura']*100:.0f}% del primero y sobresale\n{R['veces_ruido']:.0f} veces sobre el ruido", f"En gris, los otros {len(O)} estallidos muy fuertes\ny sin eco, medidos con el mismo aparato", "Un eco llegaría más tarde en las notas graves.\nAquí llega al mismo tiempo")):
     X0 = a.get_position().x0; fig.text(X0, .8, h, fontsize=15.5, weight="bold"); fig.text(X0, .725, q, fontsize=12, color=SOFT, linespacing=1.4); a.set_xlabel("tiempo después del pulso principal (ms)"); a.set_yticks([])
 a = A[0]; a.fill_between(t, 0, w, where=(t > 1.5) & (t < 9), color=RED, alpha=.25, lw=0); a.plot(t, w, color=PEN, lw=2.6); a.annotate("segundo pulso", (3 * dt, w[9]), (6.5, .42), weight="bold", arrowprops=dict(arrowstyle="-", color=INK, lw=1.2)); a.set_ylim(-.05, 1.05)
