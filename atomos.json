@@ -1,0 +1,71 @@
+{
+ "islas": {
+  "Hidrógeno": {
+   "linea": "Ha-6564",
+   "isla": 2466,
+   "ruido": 0,
+   "casillas": 2676
+  },
+  "Oxígeno": {
+   "linea": "OIII-5008",
+   "isla": 1773,
+   "ruido": 0,
+   "casillas": 2670
+  },
+  "Nitrógeno": {
+   "linea": "NII-6585",
+   "isla": 1835,
+   "ruido": 6,
+   "casillas": 2676
+  },
+  "Azufre": {
+   "linea": "SII-6718",
+   "isla": 1992,
+   "ruido": 0,
+   "casillas": 2675
+  },
+  "Neón": {
+   "linea": "NeIII-3869",
+   "isla": 129,
+   "ruido": 7,
+   "casillas": 2431
+  },
+  "Argón": {
+   "linea": "ArIII-7137",
+   "isla": 45,
+   "ruido": 0,
+   "casillas": 2666
+  },
+  "Helio": {
+   "linea": "HeI-5877",
+   "isla": 30,
+   "ruido": 9,
+   "casillas": 2675
+  }
+ },
+ "estrellas_nuevas_por_ano": 1.5054689321243073,
+ "oxigeno_respecto_al_sol": {
+  "centro": 1.1786022186279297,
+  "orilla_este": 0.784497082233429,
+  "orilla_oeste": 0.7329641580581665,
+  "todo": 0.8639433979988098
+ },
+ "en_las_estrellas_angstrom": {
+  "Magnesio": [
+   1.8598318099975586,
+   0.2952338457107544
+  ],
+  "Hierro": [
+   1.843103289604187,
+   0.3941761255264282
+  ],
+  "Sodio": [
+   2.1371634006500244,
+   0.29610684514045715
+  ],
+  "Calcio": [
+   3.056337833404541,
+   0.4697261154651642
+  ]
+ }
+}

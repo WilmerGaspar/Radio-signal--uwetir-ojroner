@@ -54,6 +54,33 @@ La tabla del Catálogo 2 lo trae como un solo pulso, sin eco. En la curva hay ot
 No aparece en los otros 11 estallidos muy fuertes sin eco, y llega a la vez en frecuencias graves (3.68 ± 0.15 ms) y agudas (3.80 ± 0.16 ms), así que no parece eco.
 Se encontró mirando, no estaba previsto: falta que alguien lo confirme con datos de más resolución.
 
+## ¿De qué estaba hecho lo que dio el golpe?
+Se buscó en archivos públicos con el estallido mejor ubicado de los 97: **FRB20190425A**. Su galaxia candidata es UGC 10667, a unos 450 millones de años luz
+([Bhardwaj y otros](https://arxiv.org/abs/2310.10018), [Panther y otros](https://arxiv.org/abs/2212.00954)).
+
+![Átomos de la galaxia](atomos_galaxia.png)
+
+![Espectro y dirección](huella_galaxia.png)
+
+- **Materiales de la galaxia:** hidrógeno, oxígeno, nitrógeno y azufre en el gas (SDSS-MaNGA); carbono en moléculas tipo hollín (SPHEREx, NASA); hierro, magnesio, calcio y sodio en las estrellas.
+  Neón y helio son solo indicios. La isla del argón queda pegada al borde del campo y no cuenta. Con estos mapas salen 1.5 estrellas nuevas por año, igual que lo publicado (1.5 ± 0.5).
+- **Dirección:** el centro de la posición de CHIME cae 35 segundos de arco al este del centro de la galaxia (unos 70 000 años luz), en la orilla o más afuera. En ese círculo SPHEREx no ve carbono.
+- **Partículas en el camino:** la medida de dispersión, 128.2, son 4 × 10^20 electrones por cada centímetro cuadrado. Entre un 30 y un 40% es de la Vía Láctea.
+- **Percolación:** se prenden las casillas de la más brillante a la más débil. El estallido cruza de 400 a 800 MHz con el 2.9% prendido; revuelto, hace falta el 58% (la teoría para puro ruido da 59.3%).
+  La idea de detectar objetos así es de [Langovoy y Wittich](https://arxiv.org/abs/1102.4803).
+
+![Percolación del estallido](percolacion_golpe.png)
+
+- **Rayos gamma:** Fermi (NASA) tenía la dirección de frente y no registró nada (`fermi.json`). El límite aproximado es 2 × 10^47 erg si viene de esa galaxia: un destello gamma corto común apuntado hacia acá se habría visto; uno débil, no.
+- **Luz visible:** Pan-STARRS miró 3.5 horas después y no vio brillo nuevo ([Smartt y otros](https://arxiv.org/abs/2309.11340)).
+- **Onda gravitacional:** LIGO detectó GW190425 unas 2.5 horas antes. Se propuso que era lo mismo; análisis posteriores lo ven poco probable ([Magaña Hernandez y otros](https://arxiv.org/abs/2404.02496)).
+
+**Lo que no se sabe:** esto dice de qué está hecha la galaxia, no el objeto. El estallido no trae una marca legible de átomos: en su espectro hay altibajos fuertes, pero el centelleo del gas del camino también los hace, y ninguna línea fuerte conocida cae en su banda a esa distancia.
+La galaxia es candidata, no segura. El carbono a 3.3 y 3.4 micras no se puede separar con SPHEREx, y su brillo absoluto puede tener un error de 30% o más. La línea de hidrógeno de SPHEREx (3.3 sigmas) es un indicio; la de MaNGA es clara.
+Hay dos horas publicadas para el estallido, con 77 segundos de diferencia; Fermi se revisó con las dos.
+
+Repetirlo: `bajar_spherex.py`, `espectro.py`, `percolacion.py`, `atomos.py`, `fermi_gamma.py` y `dibujo_huella.py` (piden `astropy` y `photutils`).
+
 ## Lo que está demostrado en Lean 4 (`lean/`)
 Lean 4.37.1, sin Mathlib y sin huecos (`sorry`). Valen para cualquier anillo conmutativo.
 

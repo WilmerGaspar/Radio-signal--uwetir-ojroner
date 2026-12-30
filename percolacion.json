@@ -1,0 +1,70 @@
+{
+ "golpe": {
+  "cruza": 0.02880658436213992,
+  "revuelto": 0.5795249440473611,
+  "revuelto_min": 0.5239332900151613,
+  "regla_teorica": 0.592746,
+  "regla_medida": 0.5920725000000001
+ },
+ "mapas": {
+  "carbono": {
+   "1.5": {
+    "isla": 25,
+    "control_max": 4,
+    "controles": 30,
+    "llega_al_este": 18.0,
+    "centro": [
+     -6.24,
+     2.88
+    ]
+   },
+   "2.0": {
+    "isla": 24,
+    "control_max": 3,
+    "controles": 30,
+    "llega_al_este": 18.0,
+    "centro": [
+     -5.25,
+     3.0
+    ]
+   }
+  },
+  "hidrogeno": {
+   "1.5": {
+    "isla": 3,
+    "control_max": 4,
+    "controles": 30,
+    "llega_al_este": -6.0,
+    "centro": [
+     -10.0,
+     4.0
+    ]
+   },
+   "2.0": {
+    "isla": 2,
+    "control_max": 3,
+    "controles": 30,
+    "llega_al_este": 0.0,
+    "centro": [
+     -3.0,
+     -6.0
+    ]
+   }
+  }
+ },
+ "carbono_en_el_circulo": [
+  0.002207916372469811,
+  0.004879043627053251,
+  0.658496163823898
+ ],
+ "electrones": {
+  "dm": 128.15773569,
+  "por_cm2": 3.9545632501863304e+20,
+  "via_lactea_por_cm2": [
+   1.203423e+20,
+   1.511993e+20
+  ],
+  "miligramos_de_gas": 0.6614402492261655,
+  "retraso_800_a_400_s": 2.492352370746363
+ }
+}
