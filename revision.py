@@ -25,12 +25,13 @@ def bajar():
         f = h5py.File(T + "/c.h5")["frb"]; d = f["wfall"][:].astype(float); g = np.isfinite(d).all(1) & (np.nan_to_num(d) != 0).any(1); out.update(c1=d[g].sum(0), c1_modelo=f["model_wfall"][:].astype(float)[g].sum(0))
     np.savez_compressed("revision.npz", **out)
 
-def ajuste(B, dt, a0, tau0):
+def ajuste(B, dt, a0, tau0, nu=NU, largo=60):
     """Exponente del eco: gaussiana con cola exponencial, amplitud y fondo libres por banda, ancho comun y una correccion de dispersion (dDM, +-0.5)."""
-    nu = np.array(NU, float); p = int(B.sum(0).argmax()); w = slice(max(0, p - 15), p + 60); t = (np.arange(B.shape[1]) * dt)[w]; Y, K = [], []
+    nu = np.array(nu, float); p = int(np.nansum(B, 0).argmax()); w = slice(max(0, p - 15), p + largo); t = (np.arange(B.shape[1]) * dt)[w]; Y, K = [], []
     for k, y in enumerate(B):
-        off = np.r_[y[:max(0, p - 25)], y[p + 75:]]; s = off.std()
+        off = np.r_[y[:max(0, p - 25)], y[p + largo + 15:]]; s = off.std()
         if s > 0 and np.isfinite(s) and (q := (y - off.mean()) / s)[p - 1:p + 8].sum() / 3 >= 5: Y.append(q[w]); K.append(k)
+    if len(K) < 4: return None
     Y, K = np.array(Y), np.array(K); tf = np.repeat(t, 5) + np.tile((np.arange(5) - 2) / 5 * dt, len(t))
     def pulso(t0, s, tau):
         z = (s / tau - (tf - t0) / s) / 2 ** .5; g = -.5 * ((tf - t0) / s) ** 2; v = np.where(z > 0, np.exp(g) * erfcx(np.maximum(z, 0)), 0); n = z <= 0
