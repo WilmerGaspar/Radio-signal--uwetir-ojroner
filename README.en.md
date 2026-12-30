@@ -46,6 +46,18 @@ The two most extreme values in the table are not physical indices: FRB 20181223A
 
 The four above are candidates, not discoveries. Their tails may not be plasma scattering, or they may hide more components.
 
+## What can be said about the source
+![What can be said about the source](forma_en.png)
+
+**The signal does not show its shape.** The rule for the first test was written down before running it ([HIPOTESIS.md](HIPOTESIS.md), H11).
+
+- **The echo speaks of the cloud, not of the source.** Every point of an ellipsoid with the source and the Earth at its foci gives the same delay, so one echo cannot locate the cloud.
+- **In 19 of the 25 two-component bursts, the second pulse is not a simple copy of the first.** A simple reflection or a simple gravitational lens would keep the same flux ratio in every band. None of 75 simulated copies was rejected. The other 6 are compatible with a copy, which does not show that they are copies. The test assumes the pulse shape used here, and scintillation can also change the ratio.
+- **The engine is about 600 km or smaller** in the 62 bursts (of 450) that rise by at least half of their peak from one sample to the next, seen in at least two bands. That takes under 2 ms, and light travels 589 km in that time. This is the order-of-magnitude argument reviewed by [Zhang (2023)](https://arxiv.org/abs/2212.03972). A neutron star or a stellar-mass black hole fits. A whole white dwarf does not, although a small patch of one would.
+
+None of this is new physics. With finer data, others have reached much smaller sizes in other bursts, [1.9 km](https://arxiv.org/abs/2312.14133) and [30 m](https://arxiv.org/abs/2105.10987), neglecting relativistic effects.
+The Galactic magnetar [SGR 1935+2154](https://arxiv.org/abs/2005.10324) also gave two pulses with very different spectra in 2020, 28.9 ms apart. That is a similarity, not evidence.
+
 ## Limits
 - The two-component test was designed after seeing batch 1. Batch 2, which is fainter, did not confirm it at the level set in advance.
 - CHIME chose which bursts have measurable scattering by assuming −4, so the sample may lean towards that value.
@@ -57,7 +69,7 @@ The four above are candidates, not discoveries. Their tails may not be plasma sc
 ## Files
 - [`ley2_tabla.csv`](ley2_tabla.csv): the index of the 266 bursts with the three fits (m1, m2, and m3 with smearing), the Δχ² of each explanation, and the class.
 - `bandas_cat2/`: the eight bands of each burst, ready to fit.
-- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. Comments are in Spanish.
+- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. `forma.py`, `forma_dibujo.py`: the source tests. Comments are in Spanish.
 
 ## Also here
 - **Bursts rise fast and fall slowly.** In a Takens (delay) plot, 52 of 70 bursts lean to the positive side (p = 0.00003). This is, by algebra, almost the skewness function that Stinebring and Cordes used on pulsars in 1981.

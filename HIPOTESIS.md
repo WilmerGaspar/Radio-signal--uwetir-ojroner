@@ -90,3 +90,10 @@ Se prueba en los 25 estallidos donde dos pulsos ganan claro. Se compara el ajust
 **Medida del tamaño.** Se busca el salto más brusco de un punto al siguiente en la suma de las bandas. Cuenta si el salto, menos 3 veces su error, es al menos la mitad de la altura máxima.
 Entre el principio de un punto y el final del siguiente pasan 2 puntos. En ese tiempo la luz recorre una distancia, y el motor que dio el golpe no puede ser mucho más grande que ella (Zhang 2023, sección IV.A).
 Es una cota de orden de magnitud, no una medida de la forma.
+
+### Resultados de H11 y del tamaño (30 dic 2026)
+- **No es copia sencilla en 19 de 25.** Copias fabricadas rechazadas: 0 de 75.
+  Cambio después de la primera corrida: el control rechazaba 2 de 75 porque el ajuste a veces se atoraba. Se agregaron 36 arranques, iguales para reales y fabricadas, cuando hay rechazo. Los reales siguieron en 19.
+- **Compatibles con copia, 6:** FRB20200909B, FRB20210422B, FRB20210505B, FRB20220207A, FRB20221022F y FRB20230717C. Eso no prueba que lo sean.
+- **Encendido rápido:** 62 de 450 estallidos con puntos de 0.983 ms (2 puntos: 589 km) y 1 más con puntos de 1.966 ms.
+  Cambio después de ver los datos: se pide además que el salto se vea en 2 bandas o más, porque en FRB20230502A era una interferencia en una sola banda. Sin eso eran 112.

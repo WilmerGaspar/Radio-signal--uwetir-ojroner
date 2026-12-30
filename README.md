@@ -103,6 +103,23 @@ Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error d
 
 La tabla con los 266 está en [`ley2_tabla.csv`](ley2_tabla.csv). Repetirlo: `ley2_grande.py --bajar`, `ley2_grande.py --medir`, `ley2_analisis.py`, `ley2_candidatos.py` (y con `--calibrar` y `--control`); lo mismo con `--b` para la segunda tanda; al final `ley2_juntas.py` y `ley2_dibujo.py`.
 
+## ¿Qué forma tiene lo que dio el golpe? (`forma.py`)
+![Qué se puede saber de lo que dio el golpe](forma.png)
+
+**La señal no muestra la forma.** Un murciélago sabe qué gritó y cuándo; aquí no se sabe ninguna de las dos cosas. Lo que sí se puede medir, con la regla escrita antes en [HIPOTESIS.md](HIPOTESIS.md) (H11):
+
+- **El eco habla de la nube, no del objeto.** Todos los puntos de un elipsoide, con la fuente en un foco y la Tierra en el otro, dan el mismo retraso. Con un solo eco no se sabe cuál es.
+  Por ejemplo, los 8.0 ms de FRB20210415C ([Pop y otros](https://arxiv.org/abs/2610.34848)) salen con una nube a 1 pársec de la fuente y un rodeo de 2.6 veces la distancia de la Tierra al Sol, o con una a 100 pársecs y un rodeo 10 veces más ancho (sin corregir la expansión del universo).
+- **En 19 de los 25 estallidos dobles, el segundo golpe no es una copia sencilla del primero.** Un rebote o una lente gravitacional sencilla guardarían la misma proporción en todas las frecuencias, y ahí no se guarda. De 75 copias fabricadas no se rechazó ninguna.
+  Los otros 6 son compatibles con una copia, pero dos golpes parecidos del mismo objeto darían lo mismo. El rechazo supone la forma de pulso usada aquí, y el centelleo del gas también puede cambiar los colores.
+- **El motor mide unos 600 km o menos** en los 62 estallidos (de 450) donde la señal sube la mitad de su altura o más de un punto al siguiente, visto en dos bandas o más. Son menos de 2 ms, y en ese tiempo la luz recorre 589 km.
+  El argumento es el de [Zhang (2023)](https://arxiv.org/abs/2212.03972), y es una cota de orden de magnitud. Ahí caben una estrella de neutrones o un agujero negro de estrella. Una enana blanca entera no cabe, pero un pedazo chico de ella sí.
+
+**Esto no es nuevo.** Con datos más finos, otros ya llegaron a tamaños mucho menores en otros estallidos: [1.9 km](https://arxiv.org/abs/2312.14133) y [30 metros](https://arxiv.org/abs/2105.10987), sin contar efectos relativistas. La prueba de la copia la usan quienes [buscan lentes gravitacionales](https://arxiv.org/abs/2204.06014).
+El caso más parecido con fuente conocida es el de un magnetar de nuestra galaxia, [SGR 1935+2154, en 2020](https://arxiv.org/abs/2005.10324). También dio dos golpes con colores muy distintos, separados por 28.9 ms. Es un parecido, no una prueba.
+
+Repetirlo: `forma.py` y `forma_dibujo.py`.
+
 ## ¿De qué estaba hecho lo que dio el golpe?
 Se buscó en archivos públicos con el estallido mejor ubicado de los 97: **FRB20190425A**. Su galaxia candidata es UGC 10667, a unos 450 millones de años luz
 ([Bhardwaj y otros](https://arxiv.org/abs/2310.10018), [Panther y otros](https://arxiv.org/abs/2212.00954)).
