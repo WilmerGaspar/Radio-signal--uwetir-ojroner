@@ -63,3 +63,6 @@ Rechaza -4: el ajuste con -4 fijo queda más de 16 por encima del libre. Se arre
 - **H8.** La mediana (método 1, error de 1 o menos) coincide con la de los pulsos fabricados con -4: el intervalo del 95% la contiene.
 - **H9.** Hay más rechazos de -4 que entre los fabricados de un solo pulso (Fisher, una cola, 1%), y al menos 8 de cada 10 rechazos se arreglan con dos pulsos o con el ancho cambiante.
 - **H10.** Los que no se arreglan se listan como candidatos. En la primera tanda fueron 3 de 173. Por ser más débiles, aquí se esperan menos.
+- **Control de H9 (en las dos tandas).** El ajuste de dos pulsos tiene más perillas y podría arreglar cualquier cosa. Por eso, a cada estallido que rechaza -4 se le fabrican
+  pulsos **sencillos** con su exponente medido (raros de verdad) y se cuenta cuántas veces el de dos pulsos los "arregla". Si los arregla casi siempre, que un estallido se arregle no prueba que haya dos pulsos.
+  La señal fuerte de dos pulsos es otra: que el de dos pulsos quede más de 25 por debajo del libre. También se cuenta en esos fabricados.

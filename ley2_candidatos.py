@@ -59,11 +59,23 @@ def calibra(a):
         e = dict(d, Y=np.array(Y)); l, f = ajustar(e, "libre"), ajustar(e, "fijo"); g = max(1, l["chi"] / l["n"]); o[m] = [l["x"][4], l["err"] * g ** .5, (f["chi"] - l["chi"]) / g]
     return dict(nombre=n, **o)
 
+def control(a):
+    """Control de H9: pulsos SENCILLOS con el exponente medido (raros de verdad). Los arregla el de dos pulsos? Tres veces por estallido."""
+    r, dm = a; n = r["nombre"]; d = preparar(n, dm); z = np.load(f"bandas_cat2/{n}.npz"); rng = np.random.default_rng(int(dm * 10) + int(z["p"])); q = ajustar(dict(d, curva=1), "libre"); o = []
+    for _ in range(3):
+        Y = []
+        for c, k in zip(q["curva"], d["k"]): y = z["B"][k][z["off"]].astype(float); y = (y - y.mean()) / y.std(); Y.append(np.array(c) + np.resize(np.roll(y, rng.integers(len(y))), len(c)))
+        e = dict(d, Y=np.array(Y)); f = {m: ajustar(e, m)["chi"] for m in ("libre", "fijo", "ancho", "doble")}; g = max(1, f["libre"] / q["n"]); o.append([(f[m] - f["libre"]) / g for m in ("fijo", "ancho", "doble")])
+    return dict(nombre=n, pruebas=o)
+
 if __name__ == "__main__":
     C = leer_catalogo(); dm = lambda n: float(C[n][0]["dm_fitb"])
     if "--calibrar" in sys.argv:
         L = [r for r in json.load(open(f"ley2_candidatos{SUF}.json")) if r.get("libre")]
         with ProcessPoolExecutor(4) as X: json.dump(list(X.map(calibra, [(r, dm(r["nombre"])) for r in L], chunksize=2)), open(f"ley2_calibracion{SUF}.json", "w"), separators=(",", ":"))
+    elif "--control" in sys.argv:
+        L = [r for r in json.load(open(f"ley2_candidatos{SUF}.json")) if r.get("libre") and (r["fijo"]["chi"] - r["libre"]["chi"]) / max(1, r["libre"]["chi"] / r["libre"]["n"]) > 16]
+        with ProcessPoolExecutor(4) as X: json.dump(list(X.map(control, [(r, dm(r["nombre"])) for r in L])), open(f"ley2_control{SUF}.json", "w"), separators=(",", ":"))
     else:
         N = [r["nombre"] for r in json.load(open(f"ley2_medidas{SUF}.json")) if r["leyes"] and r["leyes"]["err"] <= 1]
         with ProcessPoolExecutor(4) as X: json.dump(list(X.map(uno, [(n, dm(n)) for n in N], chunksize=2)), open(f"ley2_candidatos{SUF}.json", "w"), separators=(",", ":"))
