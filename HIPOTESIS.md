@@ -3,7 +3,7 @@
 Exploración (datos ya vistos): en 37 estallidos de un pulso con fuerza >= 15, la flecha del tiempo es positiva en 30.
 
 **Medida, congelada.** En la figura de Takens (medida de ahora, medida 2 puntos después), la distancia con signo a la diagonal es
-d = x(t+2) - x(t). Flecha = suma(d^3) / suma(d^2)^1.5 * raiz(n), con 30 puntos a cada lado del pico.
+d = x(t+2) - x(t). Flecha = suma(d^3) / suma(d^2)^1.5 * raíz(n), con 30 puntos a cada lado del pico.
 Positiva: sube de golpe y baja despacio. Al invertir el tiempo cambia de signo.
 
 **Datos nuevos.** Los estallidos del Catálogo 1 con un solo subpulso oficial, S/N oficial >= 20 y nunca bajados antes (unos 212).
@@ -66,3 +66,13 @@ Rechaza -4: el ajuste con -4 fijo queda más de 16 por encima del libre. Se arre
 - **Control de H9 (en las dos tandas).** El ajuste de dos pulsos tiene más perillas y podría arreglar cualquier cosa. Por eso, a cada estallido que rechaza -4 se le fabrican
   pulsos **sencillos** con su exponente medido (raros de verdad) y se cuenta cuántas veces el de dos pulsos los "arregla". Si los arregla casi siempre, que un estallido se arregle no prueba que haya dos pulsos.
   La señal fuerte de dos pulsos es otra: que el de dos pulsos quede más de 25 por debajo del libre. También se cuenta en esos fabricados.
+
+## Resultados de H5 a H10 (30 dic 2026)
+- **H5: pasa, por poco.** Mediana -3.81 (-4.02 a -3.71); los fabricados dan -3.99. Los fabricados con -4.4 dan -4.41, fuera del intervalo.
+- **H6: pasa.** Se reparten 2.75 veces el error, contra 0.88 en los fabricados (p = 0.0002).
+- **H7:** 30 estallidos; en 333 fabricados, ninguno. Control con frecuencias revueltas: 0.08.
+- **H8: no pasa, por un pelo.** Mediana -3.72 (-4.03 a -3.55); los fabricados dan -4.05.
+- **H9: no pasa.** 6 rechazos de 93 contra 0 de 93, p = 0.014, y el límite era 0.01. De los 6 se arreglan 5, pero el control muestra que eso prueba poco: el ajuste de dos pulsos también arregla 11 de 17 pulsos raros sencillos (51 de 118 en la primera tanda).
+  La señal fuerte de dos pulsos sale en 23 de 45 rechazos de la primera tanda y en 2 de 6 de la segunda; en los fabricados, en 0 de 135.
+- **H10:** queda 1 de 93, FRB20220320B, en el límite (10.0 contra 9) y con la cola grave cortada por la ventana de los datos.
+- **Control de la segunda tanda:** frecuencias revueltas, -0.26.

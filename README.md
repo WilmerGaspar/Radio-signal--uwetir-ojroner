@@ -1,5 +1,7 @@
 # Agente RAW para señales de radio (FRB)
 
+**[English version: the scattering index of 266 CHIME bursts](README.en.md)**
+
 *Small open tool that takes a raw signal, checks it against pure noise with a topological "rosette" engine
 (Morse peaks + Betti numbers) and a classical boxcar filter, controls itself, and gives a verdict.
 Tested on real CHIME/FRB bursts. Documentation in Spanish.*
@@ -38,7 +40,7 @@ Repetirlo: `bajar_bandas.py` (baja), `confirmar.py` (prueba), `leyes.py` (medido
 
 Un eco puro baja como e^(-t/tau). En la figura de Takens eso es una **recta que sale del origen**, y su ángulo dice cuánto dura el eco.
 La regla se escribió antes (H4 en [HIPOTESIS.md](HIPOTESIS.md)) y se probó en 29 estallidos nuevos: el eco sacado del ángulo y el oficial
-van en el mismo orden (rho 0.92; 95%: 0.80 a 0.97). Con la señal al revés, 0.46. Los ecos cortos salen de más, porque el pulso tiene su propio ancho.
+van en el mismo orden (rho 0.92; 95%: 0.80 a 0.97). Con la señal al revés, 0.46. Los ecos cortos salen más largos de lo que son, porque el pulso tiene su propio ancho.
 
 ![Setenta estallidos, setenta figuras](galeria_figuras.png)
 
@@ -58,35 +60,48 @@ Lo que sí conviene avisar: la tabla del Catálogo 2 lo trae como un solo pulso,
 ![La revisión](revision.png)
 
 - **Pieza patrón:** FRB20210415C, medido por [Pop y otros (2026)](https://arxiv.org/abs/2610.34848): -3.95 ± 0.07 y -4.14 ± 0.08. Aquí: -4.00 ± 0.05 (`leyes.py`) y -4.04 ± 0.09 (`revision.py`).
-- **Ley 2 con un ajuste escrito aparte:** mediana -3.8 (de -4.6 a -3.2) en los mismos 15 estallidos. FRB20190228A pasa de -2.05 ± 0.29 a -2.7 ± 0.6: puede ser cosa del ajuste.
+- **Ley 2 con un ajuste escrito aparte:** mediana -3.8 (de -4.6 a -3.2) en los mismos 15 estallidos. FRB20190228A pasa de -2.05 ± 0.29 a -2.7 ± 0.6. Un tercer ajuste vuelve a dar -2.0 ± 0.3, y con dos pulsos queda en el límite: sigue como candidato.
 - **Ley 1:** contada otra vez con otro código, 52 de 70. La distancia de 2 puntos estaba escrita de antemano; con 1 punto salen 44 y con 3 salen 58.
 - **Fermi:** los ejes del satélite calculados aquí coinciden con los que publica la NASA para un destello del mismo día (GRB190425089) dentro de 0.02 grados.
 - **Carbono:** el bulto de 3.3 a 3.4 micras sale en la galaxia y no en dos estrellas vecinas medidas igual.
-- **Qué es nuevo:** ningún fenómeno. Lo útil para otros es la medida libre del exponente, porque los catálogos de CHIME lo fijan en -4 (abajo se hace en 173 más). Las subidas y bajadas de 536 estallidos de CHIME ya las midieron con otro método Jiang y otros (2025, doi:10.3847/1538-4357/adf4c7).
+- **Qué es nuevo:** ningún fenómeno. Lo útil para otros es la medida libre del exponente, porque los catálogos de CHIME lo fijan en -4 (abajo se hace en 266 más). Las subidas y bajadas de 536 estallidos de CHIME ya las midieron con otro método Jiang y otros (2025, doi:10.3847/1538-4357/adf4c7).
 
-## La ley 2 en grande: 220 estallidos del Catálogo 2
-![El eco en 173 estallidos más](ley2_grande.png)
+## La ley 2 en grande: 450 estallidos del Catálogo 2
+![El eco en 266 estallidos](ley2_grande.png)
 
-Los catálogos de CHIME fijan el exponente del eco en -4. Aquí se deja libre. El plan (H5 a H7) y la lista se guardaron en [HIPOTESIS.md](HIPOTESIS.md) **antes de bajar los datos**.
-De los 220, 173 dieron 4 bandas útiles y un error de 1 o menos.
+Los catálogos de CHIME fijan el exponente del eco en -4. Aquí se deja libre. El plan (H5 a H10) y las dos listas se guardaron en [HIPOTESIS.md](HIPOTESIS.md) **antes de bajar cada tanda**.
+Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error de 1 o menos.
 
-| Lo que se escribió antes | Resultado |
-|---|---|
-| H5. La mediana coincide con la de pulsos fabricados con -4 | **Sí, justo:** -3.81 (95%: -4.02 a -3.71); los fabricados dan -3.99. El segundo método, -3.95 (-4.11 a -3.74). Los fabricados con -4.4 dan -4.41: queda descartado como valor típico |
-| H6. Se reparten más de lo que explica el error | **Sí:** 3 veces más (p = 0.0002) |
-| H7. Los que se apartan más de 4 errores en los dos métodos | 30 estallidos; en 333 fabricados, ninguno |
-| Control: frecuencias revueltas | 0.08 |
+| | Primera tanda (S/N 30 o más) | Segunda tanda (S/N 20 a 30) | Juntas |
+|---|---|---|---|
+| En la lista | 220 | 230 | 450 |
+| Medidos | 173 | 93 | 266 |
+| Mediana (95%) | -3.81 (-4.02 a -3.71) | -3.72 (-4.03 a -3.55) | -3.80 (-3.99 a -3.69) |
+| Lo mismo en pulsos fabricados con -4 | -3.99 | -4.05 | -3.99 |
+| Segundo método | -3.95 (-4.11 a -3.74) | -3.78 (-4.06 a -3.44) | -3.90 (-4.03 a -3.67) |
+| No caben en un pulso con -4 | 45 | 6 | 51 |
+| Lo mismo en pulsos sencillos fabricados con -4 | 0 de 173 | 0 de 93 | 0 de 266 |
 
-**Después de ver los datos** (exploración, `ley2_candidatos.py`) se probó si algo más sencillo explica a los que se salen. Esa prueba corrige el ensanchamiento dentro de cada canal, que los dos métodos no tenían.
-- 45 de 173 no caben en un pulso sencillo con -4. De esos, **42 caben si son dos pulsos pegados** (ese ajuste tiene más perillas libres, así que ayuda a cualquiera).
-- Pulsos dobles fabricados con -4 exacto dan 28 rechazos de 173; los sencillos, 0. O sea que los pulsos escondidos bastan para la mayor parte del desorden.
-- **Tres no se arreglan ni así:** FRB20200401B (-1.9 ± 0.1), FRB20210922E (-1.4 ± 0.2) y, en el límite, FRB20210113E (-2.6 ± 0.2). Son candidatos: su cola puede no ser eco de plasma, o esconder más de dos pulsos.
-- Con el canal corregido la mediana baja a -3.65 (-3.81 a -3.44). En los 91 estallidos donde ese defecto casi no pesa da -3.80 (-3.99 a -3.59), y los otros dos métodos dan -3.77 y -3.85.
+**Cómo salieron las pruebas escritas antes:**
+- Primera tanda: la mediana coincide con la de los fabricados, por poco (H5, pasa). Los exponentes se reparten 3 veces más de lo que explica el error (H6, pasa).
+- Segunda tanda: la mediana no alcanza a tocar la de los fabricados (H8, **no pasa, por un pelo**). Hubo 6 rechazos contra 0, p = 0.014, y el límite era 0.01 (H9, **no pasa**).
+- Las dos juntas, visto después: el valor típico anda por -3.8, un poco menos empinado que -4, y está en el borde de lo que se puede afirmar. El -4.4 queda descartado como valor típico.
 
-**Límites:** CHIME escogió cuáles tienen eco suponiendo -4, así que la muestra puede estar cargada hacia ese valor. En púlsares ya se conocen exponentes más bajos que 4, y se explican con nubes de forma alargada o de tamaño limitado ([LOFAR](https://arxiv.org/abs/1706.04205)).
-Los puntos son de 1 ms: para ver si de verdad hay dos pulsos hacen falta datos más finos (los de banda base de CHIME). En una búsqueda corta no apareció otra medida libre del exponente en tantos estallidos. Nadie de fuera la ha revisado.
+**Los 51 que no caben en un pulso con -4:**
+- **25 se explican claramente mejor con dos pulsos pegados.** En 135 pulsos sencillos fabricados que tampoco cabían, eso no pasó nunca. El Catálogo 2 trae cada uno como un solo pulso.
+- **22 quedan en duda.** El ajuste de dos pulsos los arregla, pero eso solo no prueba mucho: también arregla 62 de esos 135 fabricados.
+- **4 no se explican** ni con dos pulsos ni con un ancho que cambie con la frecuencia. Dos son claros: FRB20210922E (-1.4 ± 0.2) y FRB20200401B (-1.9 ± 0.1). Dos están en el límite: FRB20210113E (-2.6 ± 0.2) y FRB20220320B (-6.3 ± 0.5; su cola grave no cabe en la ventana de los datos). Son candidatos, no descubrimientos.
+- Los dos valores más extremos de la tabla no son exponentes de verdad: FRB20181223A (-12, el tope del ajuste) y FRB20230825F (+3.5) son ajustes malos de un solo pulso, con apenas 4 bandas.
 
-Repetirlo: `ley2_grande.py --bajar`, `ley2_grande.py --medir`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_candidatos.py --calibrar`, `ley2_dibujo.py`.
+**Límites:**
+- La prueba de los dos pulsos se pensó después de ver la primera tanda. La segunda, más débil, no la confirmó al nivel que se había fijado.
+- CHIME escogió cuáles tienen eco suponiendo -4, así que la muestra puede estar cargada hacia ese valor.
+- Los dos primeros métodos no toman en cuenta el ensanchamiento dentro de cada canal. Con él, la mediana de todos da -3.59 (-3.77 a -3.44).
+- Una nube gruesa hace una cola que no es exponencial pura, y eso también baja el exponente medido (lo comentan [Pop y otros](https://arxiv.org/abs/2610.34848)). En púlsares ya se conocen exponentes más bajos que 4 ([LOFAR](https://arxiv.org/abs/1706.04205)).
+- Los puntos son de 1 ms. Para saber si de verdad hay dos pulsos hacen falta datos más finos (los de banda base de CHIME).
+- En una búsqueda corta no apareció otra medida libre del exponente en tantos estallidos. Nadie de fuera ha revisado esta.
+
+La tabla con los 266 está en [`ley2_tabla.csv`](ley2_tabla.csv). Repetirlo: `ley2_grande.py --bajar`, `ley2_grande.py --medir`, `ley2_analisis.py`, `ley2_candidatos.py` (y con `--calibrar` y `--control`); lo mismo con `--b` para la segunda tanda; al final `ley2_juntas.py` y `ley2_dibujo.py`.
 
 ## ¿De qué estaba hecho lo que dio el golpe?
 Se buscó en archivos públicos con el estallido mejor ubicado de los 97: **FRB20190425A**. Su galaxia candidata es UGC 10667, a unos 450 millones de años luz

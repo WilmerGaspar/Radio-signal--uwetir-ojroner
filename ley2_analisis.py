@@ -1,4 +1,4 @@
-"""H5 a H7 (HIPOTESIS.md): lee ley2_medidas.json, contesta y dibuja (ley2_grande.json, ley2_grande.png)."""
+"""H5 a H7 (HIPOTESIS.md): lee ley2_medidas.json y contesta (ley2_grande.json). El dibujo lo hace ley2_dibujo.py."""
 import json, numpy as np
 from scipy.stats import binom, spearmanr
 from comparar_catalogo import leer_catalogo

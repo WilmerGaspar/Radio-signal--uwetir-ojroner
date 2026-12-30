@@ -1,0 +1,67 @@
+# Radio bursts arrive with an echo
+
+*[Versión en español](README.md), with every test in more detail.*
+
+An independent look at public CHIME/FRB data. The part that may be useful to others: **the scattering index measured freely, burst by burst, in 266 bursts of CHIME/FRB Catalog 2**, where the catalogue fixes it at −4.
+Nobody outside this project has checked these results yet.
+
+![The echo in 266 bursts](ley2_grande_en.png)
+
+## What was measured
+Each burst is split into eight frequency bands. The scattering time follows τ ∝ ν^α, and α is left free.
+The sample is every Catalog 2 burst (repeaters included) with one listed component, a listed scattering time of at least 2 ms at 400 MHz, no exclusion flag and S/N ≥ 20, except those used in earlier tests here.
+The lists, the cuts and the hypotheses were committed to this repository **before downloading each batch** ([HIPOTESIS.md](HIPOTESIS.md), in Spanish).
+
+| | Batch 1 (S/N ≥ 30) | Batch 2 (S/N 20 to 30) | Both |
+|---|---|---|---|
+| Bursts in the list | 220 | 230 | 450 |
+| Measured (at least 4 bands, error ≤ 1) | 173 | 93 | 266 |
+| Median α (95% interval) | −3.81 (−4.02 to −3.71) | −3.72 (−4.03 to −3.55) | −3.80 (−3.99 to −3.69) |
+| Same measurement on simulated bursts with α = −4 | −3.99 | −4.05 | −3.99 |
+| Second, separately written fit | −3.95 (−4.11 to −3.74) | −3.78 (−4.06 to −3.44) | −3.90 (−4.03 to −3.67) |
+| Reject α = −4 with a single pulse | 45 | 6 | 51 |
+| The same, simulated single pulses with α = −4 | 0 of 173 | 0 of 93 | 0 of 266 |
+
+**Reference check:** for FRB 20210415C, [Pop et al. (2026)](https://arxiv.org/abs/2610.34848) give −3.95 ± 0.07 and −4.14 ± 0.08. The two fits used here give −4.00 ± 0.05 and −4.04 ± 0.09.
+
+## How the predictions did
+- **Batch 1.** The median agreed with the simulated −4 bursts, narrowly (pass). The scatter is about three times larger than the errors allow (pass).
+- **Batch 2.** The median just missed the simulated value, −4.05 (**fail, by a hair**). There were 6 rejections against 0 simulated, p = 0.014, short of the 1% level set in advance (**fail**).
+- **Together, after the fact:** the typical index is about −3.8, slightly shallower than −4 and at the edge of significance. An index of −4.4 is ruled out as the typical value.
+
+## The bursts that do not fit
+Of the 51 bursts that reject −4 with a single pulse:
+- **25 are clearly better described by two components** with α = −4 (Δχ² above 25 against a single pulse with free α). Two components have more free parameters, so this was checked on simulations: it never happened in 135 simulated single pulses with an unusual α that also rejected −4. Catalog 2 lists one component for each of them.
+- **22 are ambiguous.** Two components do repair the fit, but that alone proves little: they also repair 62 of those 135 simulated pulses.
+- **4 are not explained** by two components or by a width that changes with frequency:
+
+| Burst | α (includes intra-channel smearing) | Comment |
+|---|---|---|
+| FRB 20210922E | −1.41 ± 0.16 | clear, detected in 8 bands |
+| FRB 20200401B | −1.94 ± 0.12 | clear, detected in 8 bands |
+| FRB 20210113E | −2.59 ± 0.20 | marginal |
+| FRB 20220320B | −6.34 ± 0.49 | marginal; its low-frequency tail does not fit in the data window |
+
+The two most extreme values in the table are not physical indices: FRB 20181223A (at the −12 limit of the fit) and FRB 20230825F (+3.5) are poor single-pulse fits in only 4 bands.
+
+The four above are candidates, not discoveries. Their tails may not be plasma scattering, or they may hide more components.
+
+## Limits
+- The two-component test was designed after seeing batch 1. Batch 2, which is fainter, did not confirm it at the level set in advance.
+- CHIME chose which bursts have measurable scattering by assuming −4, so the sample may lean towards that value.
+- The first two fits ignore the smearing inside each channel. Including it moves the overall median to −3.59 (−3.77 to −3.44).
+- A tail that is not a pure exponential, as expected from an extended scattering medium, also makes the fitted index shallower (Pop et al. discuss this).
+- The data have a time resolution of 0.983 ms. Baseband data would settle the two-component question.
+- In a short literature search we found no other free measurement of the index over so many FRBs. We may have missed one.
+
+## Files
+- [`ley2_tabla.csv`](ley2_tabla.csv): the index of the 266 bursts with the three fits (m1, m2, and m3 with smearing), the Δχ² of each explanation, and the class.
+- `bandas_cat2/`: the eight bands of each burst, ready to fit.
+- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. Comments are in Spanish.
+
+## Also here
+- **Bursts rise fast and fall slowly.** In a Takens (delay) plot, 52 of 70 bursts lean to the positive side (p = 0.00003). This is, by algebra, almost the skewness function that Stinebring and Cordes used on pulsars in 1981.
+- **Bursts come from everywhere.** The number falls with fluence as a power of −1.53 ± 0.08, close to the −1.5 expected if sources fill space evenly.
+- **Proofs in Lean 4** (`lean/`) of the algebra behind these measurements. They do not prove that nature follows it; the data do that work.
+
+Data: CHIME/FRB Collaboration, Catalog 1 (doi:10.11570/21.0007) and Catalog 2 (arXiv:2601.09399, doi:10.11570/25.0066). Analysis made with the help of Claude.
