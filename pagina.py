@@ -1,5 +1,5 @@
 """Arma la pagina (pagina.html) y los dibujos (tres_leyes.png, three_laws.png) desde confirmacion.json."""
-import html, json, numpy as np, matplotlib; matplotlib.use("Agg")
+import base64, html, json, numpy as np, matplotlib; matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from leyes import *
 from confirmar import brillo
@@ -26,6 +26,20 @@ for d in T:
     y = np.load(f"curvas_bandas/{d['nombre']}.npz")["x"]; q = pico(y); t = d["tau_oficial"]; con_eco = t > 0
     G.append((t if con_eco else -1 / (1 + y[q - 6:q + 7].sum() / y[q]), dict(n=d["nombre"], t=round(t * (400.2 / 600) ** 4, 2) if con_eco else 0, y=[round(float(u), 2) for u in y[q - 12:q + 34] / y[q - 2:q + 3].max()])))
 D.update(ancho=round(max(e["ancho"], dt / 2), 2), pend=round(float(pendiente(x, pk)), 3), recta=[[round(q["tau600"], 2), round(q["tau_geo"], 2), q["nombre"]] for q in Q["estallidos"]], gal=[v for _, v in sorted(G, key=lambda q: q[0])], hid={k: SP[k] for k in ("nombre", "dt_ms", "curva", "otros")})
+b64 = lambda a: base64.b64encode(a.tobytes()).decode(); AT = json.load(open("atomos.json"))["islas"]; PE = json.load(open("percolacion.json")); MA = np.load("atomos_ugc10667.npz"); MC = np.load("mapas_ugc10667.npz")
+def mapa(v, q, ok, E, N, paso):
+    """Mapa a 8 bits: 0 fuera del campo, 1 sin luz clara, hasta 255. Columnas de este a oeste y filas de norte a sur."""
+    v = np.where(ok & (np.nan_to_num(q, nan=-9) > 2) & np.isfinite(v), v, 0); u = np.where(ok, 1 + np.round(254 * np.sqrt(np.clip(v / np.percentile(v[ok], 99.5), 0, 1))), 0).astype("u1")
+    if E[0, 0] < E[0, -1]: u, E, N = u[:, ::-1], E[:, ::-1], N[:, ::-1]
+    if N[0, 0] < N[-1, 0]: u, E, N = u[::-1], E[::-1], N[::-1]
+    f, c = np.where((N[:, 0] < 27) & (N[:, 0] > -28))[0], np.where((E[0] < 63) & (E[0] > -23))[0]; u = u[f[0]:f[-1] + 1, c[0]:c[-1] + 1]
+    return dict(v=b64(np.ascontiguousarray(u)), nx=u.shape[1], ny=u.shape[0], d=paso, e0=round(float(E[0, c[0]]) + paso / 2, 2), n0=round(float(N[f[0], 0]) + paso / 2, 2))
+XC, YC = np.meshgrid(MC["este"], MC["norte"]); pc = PE["mapas"]["carbono"]["2.0"]; D["atomos"] = []
+for es, en in (("Hidrógeno", "Hydrogen"), ("Oxígeno", "Oxygen"), ("Nitrógeno", "Nitrogen"), ("Azufre", "Sulphur"), ("Carbono", "Carbon"), ("Neón", "Neon")):
+    if es == "Carbono": m = mapa(MC["carbono"], MC["carbono_s"], np.ones(XC.shape, bool), XC, YC, 6.); isl = (pc["isla"], pc["control_max"])
+    else: l = AT[es]["linea"]; m = mapa(MA[l], MA[l + "_q"], MA["campo"], MA["E"], MA["N"], .5); isl = (AT[es]["isla"], AT[es]["ruido"])
+    D["atomos"].append(dict(es=es, en=en, isla=isl[0], ruido=isl[1], **m))
+GO = np.load("golpe_FRB20190425A.npz"); gm = GO["B"]; gm = gm[~np.isnan(gm[:, 0])][:, int(GO["pico"]) - 40:int(GO["pico"]) + 41]; rk = np.empty(gm.size, "<u2"); rk[np.argsort(-gm.ravel(), kind="stable")] = np.arange(gm.size); D["perco"] = dict(r=b64(rk), nx=gm.shape[1], ny=gm.shape[0]); pg = PE["golpe"]
 sp = lambda es, en: f'<span data-en="{html.escape(en)}">{es}</span>'
 paper = '<a href="https://arxiv.org/abs/2410.13561">arXiv:2410.13561</a>'
 rho, ph = R["H2"]["rho"], R["H2"]["p"]; con, sin = R["con eco oficial"], R["sin eco oficial"]; raro = max(E, key=lambda d: abs(d["eco"]["alfa"] + 4) / d["eco"]["err"])
@@ -45,6 +59,8 @@ rep = {
                f"The official table (Catalog 2) lists {SP['nombre']} as a single pulse. The curve shows another one {SP['retraso_ms']:.0f} thousandths of a second later, {SP['altura']*100:.0f}% as high as the first and {SP['veces_ruido']:.0f} times the noise. The other {SP['comparados']} very strong bursts with no echo do not show it."),
  "pulsonota": sp("Llega a la vez en notas graves y agudas, así que no parece eco. Es un candidato: salió mirando las figuras, no estaba previsto, y falta que alguien lo confirme con datos más finos.",
                  "It arrives at the same time in low and high notes, so it does not look like an echo. It is a candidate: we came across it while looking at the figures, it was not predicted, and someone needs to confirm it with finer data."),
+ "percoes": sp(f"El estallido FRB20190425A cruza con el {100*pg['cruza']:.1f}%. Revuelto hace falta cerca del {100*pg['revuelto']:.0f}%, y la teoría para puro ruido en un cuadro muy grande da {100*pg['regla_teorica']:.1f}%.",
+                f"The burst FRB20190425A crosses at {100*pg['cruza']:.1f}%. Shuffled, it takes about {100*pg['revuelto']:.0f}%, and the theory for pure noise on a very large grid gives {100*pg['regla_teorica']:.1f}%."),
  "lean": "".join(f"<li data-en=\"{html.escape(b)}\">{a}</li>" for a, b in [
   ("Al pasar el tiempo al revés, la flecha cambia de signo exactamente.", "Running time backwards flips the sign of the arrow exactly."),
   ("La flecha, antes de normalizar, es 3 veces la función de asimetría de los púlsares, más los bordes de la ventana.", "Before normalising, the arrow is 3 times the pulsar skewness function, plus the edges of the window."),
