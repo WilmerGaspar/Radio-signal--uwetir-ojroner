@@ -31,3 +31,24 @@ tau geométrico = -2 dt / ln(pendiente). Datos: los estallidos de `curvas_bandas
 
 - **H4.** El tau geométrico crece con el eco oficial: Spearman > 0.6, y distinto de cero al 1%.
 - Se espera que los ecos cortos salgan de más, porque el pulso tiene su propio ancho.
+
+## H5 a H7: la ley 2 en grande (30 dic 2026, escrito antes de bajar los datos)
+Pop y otros (arXiv:2610.34848) midieron el exponente del eco en un estallido y proponen hacerlo en más, porque los catálogos de CHIME lo fijan en -4.
+
+**Datos.** `lista_ley2.txt`, 220 estallidos del Catálogo 2: un solo subpulso, S/N oficial >= 30, eco oficial >= 2 ms a 400 MHz, sin marca de excluido.
+Quedan fuera los de H1-H4 y FRB20210415C, que ya se midió como pieza patrón. La lista queda congelada.
+
+**Medida.** Las mismas 8 bandas de 50 MHz. Método 1, el principal: `ajustar_eco` de `leyes.py`, sin tocarlo. Método 2: `ajuste` de `revision.py`,
+con la ventana alargada para ecos largos y la frecuencia media de los canales que sí se usaron en cada banda. Cuentan los que tengan 4 bandas útiles o más y error de 1 o menos.
+No se cambia ninguna regla después de ver los exponentes; si algo falla, se dice.
+
+**Calibración.** Para cada estallido se fabrican pulsos con su misma fuerza, ancho, eco y ruido real, con exponente -4 y con -4.4 (plasma turbulento). Se miden igual.
+Eso dice qué marcaría la regla en cada caso, con sus propios defectos.
+
+- **H5 (principal).** La mediana de los exponentes coincide con la de los pulsos fabricados con -4: el intervalo del 95% de la mediana (por orden, exacto) la contiene.
+  Aparte se informa si distingue -4 de -4.4.
+- **H6.** Los exponentes se reparten más de lo que explica el error: la dispersión real supera a la de los fabricados (1%).
+- **H7.** Se listan los que se apartan de -4 más de 4 errores en los dos métodos. Son candidatos a no ser eco de plasma, no descubrimientos. Se compara con cuántos salen en los fabricados.
+- **Control.** Con las frecuencias revueltas, la mediana debe quedar cerca de 0.
+
+**Límite conocido.** CHIME escogió cuáles tienen eco suponiendo -4, así que la muestra puede estar cargada hacia ese valor.
