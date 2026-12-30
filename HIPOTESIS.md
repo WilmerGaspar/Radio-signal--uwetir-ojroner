@@ -52,3 +52,14 @@ Eso dice qué marcaría la regla en cada caso, con sus propios defectos.
 - **Control.** Con las frecuencias revueltas, la mediana debe quedar cerca de 0.
 
 **Límite conocido.** CHIME escogió cuáles tienen eco suponiendo -4, así que la muestra puede estar cargada hacia ese valor.
+
+## H8 a H10: segunda tanda, 230 estallidos más débiles (30 dic 2026, escrito antes de bajar los datos)
+**Datos.** `lista_ley2b.txt`: las mismas condiciones de H5, pero con S/N oficial de 20 a 30. Quedan fuera todos los ya medidos (8 de los 238 ya se habían usado en H1-H4). La lista queda congelada.
+
+**Medida.** Los mismos programas y los mismos cortes, sin tocarlos: `ley2_grande.py`, `ley2_analisis.py` y `ley2_candidatos.py`.
+La prueba de los dos pulsos se inventó después de ver la primera tanda; aquí queda escrita de antemano, así que esta tanda sí sirve para confirmarla o tumbarla.
+Rechaza -4: el ajuste con -4 fijo queda más de 16 por encima del libre. Se arregla: con dos pulsos, o con el ancho cambiante, queda a 9 o menos del libre.
+
+- **H8.** La mediana (método 1, error de 1 o menos) coincide con la de los pulsos fabricados con -4: el intervalo del 95% la contiene.
+- **H9.** Hay más rechazos de -4 que entre los fabricados de un solo pulso (Fisher, una cola, 1%), y al menos 8 de cada 10 rechazos se arreglan con dos pulsos o con el ancho cambiante.
+- **H10.** Los que no se arreglan se listan como candidatos. En la primera tanda fueron 3 de 173. Por ser más débiles, aquí se esperan menos.

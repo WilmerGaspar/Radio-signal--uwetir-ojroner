@@ -1,12 +1,13 @@
 """La ley 2 en 220 estallidos del Catalogo 2 de CHIME (H5 a H7 en HIPOTESIS.md).
 Uso: python ley2_grande.py --bajar    (unos 3 GB de trafico; guarda solo 8 bandas por estallido en bandas_cat2/)
-     python ley2_grande.py --medir    (los dos metodos, los pulsos fabricados y el control: ley2_grande.json)"""
+     python ley2_grande.py --medir    (los dos metodos, los pulsos fabricados y el control: ley2_medidas.json)
+Con --b, la segunda tanda (H8 a H10): los archivos terminan en _b."""
 import json, os, subprocess, sys, tempfile, warnings, zlib, numpy as np
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
 from leyes import NU, ajustar_eco, eco_medido, fuerza, pico
 from comparar_catalogo import leer_catalogo
 from revision import C2, ajuste
-OUT = "bandas_cat2"; LISTA = open("lista_ley2.txt").read().split()
+OUT = "bandas_cat2"; TANDA = "b" if "--b" in sys.argv else ""; LISTA = open(f"lista_ley2{TANDA}.txt").read().split(); SUF = "_b" if TANDA else ""      # --b: segunda tanda (H8 a H10)
 
 def bandas(ruta, eco400):
     """8 bandas de 50 MHz; cada canal normalizado con su ruido lejos del estallido (antes, y despues de 6 ecos)."""
@@ -66,4 +67,4 @@ if __name__ == "__main__" and "--medir" in sys.argv:
         for i, f in enumerate(as_completed([X.submit(medir1, n) for n in L]), 1):
             R.append(f.result())
             if i % 40 == 0: print(i, flush=True)
-    json.dump(sorted(R, key=lambda q: q["nombre"]), open("ley2_medidas.json", "w"), separators=(",", ":"))
+    json.dump(sorted(R, key=lambda q: q["nombre"]), open(f"ley2_medidas{SUF}.json", "w"), separators=(",", ":"))

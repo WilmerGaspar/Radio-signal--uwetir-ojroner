@@ -8,6 +8,7 @@ from concurrent.futures import ProcessPoolExecutor
 from scipy.optimize import least_squares
 from scipy.special import erfcx
 from comparar_catalogo import leer_catalogo
+SUF = "_b" if "--b" in sys.argv else ""
 OS = 6; K = 4.148808e6
 
 def preparar(n, dm, B=None):
@@ -61,8 +62,8 @@ def calibra(a):
 if __name__ == "__main__":
     C = leer_catalogo(); dm = lambda n: float(C[n][0]["dm_fitb"])
     if "--calibrar" in sys.argv:
-        L = [r for r in json.load(open("ley2_candidatos.json")) if r.get("libre")]
-        with ProcessPoolExecutor(4) as X: json.dump(list(X.map(calibra, [(r, dm(r["nombre"])) for r in L], chunksize=2)), open("ley2_calibracion.json", "w"), separators=(",", ":"))
+        L = [r for r in json.load(open(f"ley2_candidatos{SUF}.json")) if r.get("libre")]
+        with ProcessPoolExecutor(4) as X: json.dump(list(X.map(calibra, [(r, dm(r["nombre"])) for r in L], chunksize=2)), open(f"ley2_calibracion{SUF}.json", "w"), separators=(",", ":"))
     else:
-        N = [r["nombre"] for r in json.load(open("ley2_medidas.json")) if r["leyes"] and r["leyes"]["err"] <= 1]
-        with ProcessPoolExecutor(4) as X: json.dump(list(X.map(uno, [(n, dm(n)) for n in N], chunksize=2)), open("ley2_candidatos.json", "w"), separators=(",", ":"))
+        N = [r["nombre"] for r in json.load(open(f"ley2_medidas{SUF}.json")) if r["leyes"] and r["leyes"]["err"] <= 1]
+        with ProcessPoolExecutor(4) as X: json.dump(list(X.map(uno, [(n, dm(n)) for n in N], chunksize=2)), open(f"ley2_candidatos{SUF}.json", "w"), separators=(",", ":"))
