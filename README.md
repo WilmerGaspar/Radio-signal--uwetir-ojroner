@@ -62,7 +62,31 @@ Lo que sí conviene avisar: la tabla del Catálogo 2 lo trae como un solo pulso,
 - **Ley 1:** contada otra vez con otro código, 52 de 70. La distancia de 2 puntos estaba escrita de antemano; con 1 punto salen 44 y con 3 salen 58.
 - **Fermi:** los ejes del satélite calculados aquí coinciden con los que publica la NASA para un destello del mismo día (GRB190425089) dentro de 0.02 grados.
 - **Carbono:** el bulto de 3.3 a 3.4 micras sale en la galaxia y no en dos estrellas vecinas medidas igual.
-- **Qué es nuevo:** ningún fenómeno. Lo útil para otros es la medida libre del exponente en 15 estallidos, porque los catálogos de CHIME lo fijan en -4. Las subidas y bajadas de 536 estallidos de CHIME ya las midieron con otro método Jiang y otros (2025, doi:10.3847/1538-4357/adf4c7).
+- **Qué es nuevo:** ningún fenómeno. Lo útil para otros es la medida libre del exponente, porque los catálogos de CHIME lo fijan en -4 (abajo se hace en 173 más). Las subidas y bajadas de 536 estallidos de CHIME ya las midieron con otro método Jiang y otros (2025, doi:10.3847/1538-4357/adf4c7).
+
+## La ley 2 en grande: 220 estallidos del Catálogo 2
+![El eco en 173 estallidos más](ley2_grande.png)
+
+Los catálogos de CHIME fijan el exponente del eco en -4. Aquí se deja libre. El plan (H5 a H7) y la lista se guardaron en [HIPOTESIS.md](HIPOTESIS.md) **antes de bajar los datos**.
+De los 220, 173 dieron 4 bandas útiles y un error de 1 o menos.
+
+| Lo que se escribió antes | Resultado |
+|---|---|
+| H5. La mediana coincide con la de pulsos fabricados con -4 | **Sí, justo:** -3.81 (95%: -4.02 a -3.71); los fabricados dan -3.99. El segundo método, -3.95 (-4.11 a -3.74). Los fabricados con -4.4 dan -4.41: queda descartado como valor típico |
+| H6. Se reparten más de lo que explica el error | **Sí:** 3 veces más (p = 0.0002) |
+| H7. Los que se apartan más de 4 errores en los dos métodos | 30 estallidos; en 333 fabricados, ninguno |
+| Control: frecuencias revueltas | 0.08 |
+
+**Después de ver los datos** (exploración, `ley2_candidatos.py`) se probó si algo más sencillo explica a los que se salen. Esa prueba corrige el ensanchamiento dentro de cada canal, que los dos métodos no tenían.
+- 45 de 173 no caben en un pulso sencillo con -4. De esos, **42 caben si son dos pulsos pegados** (ese ajuste tiene más perillas libres, así que ayuda a cualquiera).
+- Pulsos dobles fabricados con -4 exacto dan 28 rechazos de 173; los sencillos, 0. O sea que los pulsos escondidos bastan para la mayor parte del desorden.
+- **Tres no se arreglan ni así:** FRB20200401B (-1.9 ± 0.1), FRB20210922E (-1.4 ± 0.2) y, en el límite, FRB20210113E (-2.6 ± 0.2). Son candidatos: su cola puede no ser eco de plasma, o esconder más de dos pulsos.
+- Con el canal corregido la mediana baja a -3.65 (-3.81 a -3.44). En los 91 estallidos donde ese defecto casi no pesa da -3.80 (-3.99 a -3.59), y los otros dos métodos dan -3.77 y -3.85.
+
+**Límites:** CHIME escogió cuáles tienen eco suponiendo -4, así que la muestra puede estar cargada hacia ese valor. En púlsares ya se conocen exponentes más bajos que 4, y se explican con nubes de forma alargada o de tamaño limitado ([LOFAR](https://arxiv.org/abs/1706.04205)).
+Los puntos son de 1 ms: para ver si de verdad hay dos pulsos hacen falta datos más finos (los de banda base de CHIME). En una búsqueda corta no apareció otra medida libre del exponente en tantos estallidos. Nadie de fuera la ha revisado.
+
+Repetirlo: `ley2_grande.py --bajar`, `ley2_grande.py --medir`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_candidatos.py --calibrar`, `ley2_dibujo.py`.
 
 ## ¿De qué estaba hecho lo que dio el golpe?
 Se buscó en archivos públicos con el estallido mejor ubicado de los 97: **FRB20190425A**. Su galaxia candidata es UGC 10667, a unos 450 millones de años luz
