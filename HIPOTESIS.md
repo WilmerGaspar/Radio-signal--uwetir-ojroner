@@ -76,3 +76,17 @@ Rechaza -4: el ajuste con -4 fijo queda más de 16 por encima del libre. Se arre
   La señal fuerte de dos pulsos sale en 23 de 45 rechazos de la primera tanda y en 2 de 6 de la segunda; en los fabricados, en 0 de 135.
 - **H10:** queda 1 de 93, FRB20220320B, en el límite (10.0 contra 9) y con la cola grave cortada por la ventana de los datos.
 - **Control de la segunda tanda:** frecuencias revueltas, -0.26.
+
+## H11 y una medida: ecolocalización (30 dic 2026)
+Los datos ya estaban bajados y vistos, pero esta prueba no se había corrido. La regla se guarda aquí antes de hacerlo.
+
+**H11. ¿El segundo pulso es una copia del primero?** Un eco que rebota en algo, o una lente gravitacional, repite el mismo pulso más tarde: la proporción entre los dos es la misma en todas las frecuencias.
+Se prueba en los 25 estallidos donde dos pulsos ganan claro. Se compara el ajuste con proporción libre en cada banda contra el de una sola proporción para todas.
+- **No es copia sencilla:** la diferencia de χ² (dividida por el χ² reducido del ajuste libre, si pasa de 1) supera el 99.9% de una χ² con (bandas - 1) grados. Por puro azar se espera menos de 1 en 25.
+- **Compatible con copia:** no lo supera. Eso no prueba que lo sea: dos golpes parecidos del mismo objeto dan lo mismo.
+- **Control:** copias fabricadas con ruido real, tres por estallido. Deben rechazarse cerca de 1 en 1000.
+- **Límite:** el centelleo del gas puede cambiar los colores de cada imagen por separado, así que un rechazo descarta la copia sencilla, no todas.
+
+**Medida del tamaño.** Se busca el salto más brusco de un punto al siguiente en la suma de las bandas. Cuenta si el salto, menos 3 veces su error, es al menos la mitad de la altura máxima.
+Entre el principio de un punto y el final del siguiente pasan 2 puntos. En ese tiempo la luz recorre una distancia, y el motor que dio el golpe no puede ser mucho más grande que ella (Zhang 2023, sección IV.A).
+Es una cota de orden de magnitud, no una medida de la forma.
