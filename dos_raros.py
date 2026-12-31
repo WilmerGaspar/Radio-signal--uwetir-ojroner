@@ -28,7 +28,7 @@ def ajuste(d, n, modo, seps):
             q = least_squares(lambda q: np.r_[(Y - mod(q)).ravel(), q[2] / .5], x0, x_scale=np.r_[1, .3, .05, np.full(u, .3), np.full(k, .2)], bounds=(np.r_[d["p"] - 15, np.log(.05), -3, lo, np.full(k, np.log(.5))], np.r_[d["p"] + 15, np.log(40), 3, hi, np.full(k, np.log(60))]), max_nfev=80)
             if best is None or q.cost < best.cost: best = q
     M, H = mod(best.x, True); par = b + k + N * (n + 1); gl = Y.size - par; chi = 2 * best.cost; er = np.sqrt(np.diag(np.linalg.pinv(best.jac.T @ best.jac)) * max(1, chi / gl)); x = best.x
-    o = dict(pulsos=n, modo=modo, chi2=round(float(chi), 1), gl=gl, BIC=round(float(chi) + par * np.log(Y.size), 1), separacion_ms=np.sort(np.exp(x[b:])).round(2).tolist(), ancho_ms=round(float(np.exp(x[1])), 2), altura_2o=(H[:, 1] / H[:, 0].clip(1e-9)).round(3).tolist() if n == 2 else None, curva=M.round(3).tolist())
+    o = dict(pulsos=n, modo=modo, chi2=round(float(chi), 1), gl=gl, BIC=round(float(chi) + par * np.log(Y.size), 1), separacion_ms=np.sort(np.exp(x[b:])).round(2).tolist(), ancho_ms=round(float(np.exp(x[1])), 2), altura_2o=(H[:, 1] / H[:, 0].clip(1e-9)).round(3).tolist() if n == 2 else None, curva=M.round(3).tolist(), alturas=H.tolist(), x=x.tolist())
     if modo == "libre": o |= dict(alfa=round(float(x[4]), 3), err=round(float(er[4]), 3))
     if modo == "suelto": o |= dict(eco_ms=np.exp(x[3:3 + N]).round(3).tolist(), err_rel=er[3:3 + N].round(3).tolist())
     else: o |= dict(tau600=round(float(np.exp(x[3])), 3))
@@ -62,5 +62,5 @@ if __name__ == "__main__":
     with ProcessPoolExecutor(4) as X:
         for n, r in X.map(uno, T):
             if (c := f"{n} {r['pulsos']} {r['modo']}") not in o or r["chi2"] < o[c]["chi2"]: o[c] = r
-    for c, r in o.items(): print(c, {k: v for k, v in r.items() if k not in ("curva", "pulsos", "modo", "altura_2o", "err_rel")})
-    dibujar(o, {n: leer(n, dm(n)) for n in RAROS + [PATRON]}); json.dump({c: {k: v for k, v in r.items() if k != "curva"} for c, r in o.items()}, open("dos_raros.json", "w"), indent=0)
+    for c, r in o.items(): print(c, {k: v for k, v in r.items() if k not in ("curva", "alturas", "x", "pulsos", "modo", "altura_2o", "err_rel")})
+    dibujar(o, {n: leer(n, dm(n)) for n in RAROS + [PATRON]}); json.dump({c: {k: v for k, v in r.items() if k not in ("curva", "alturas", "x")} for c, r in o.items()}, open("dos_raros.json", "w"), indent=0)

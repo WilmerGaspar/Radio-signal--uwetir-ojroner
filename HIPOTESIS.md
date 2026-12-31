@@ -97,3 +97,22 @@ Es una cota de orden de magnitud, no una medida de la forma.
 - **Compatibles con copia, 6:** FRB20200909B, FRB20210422B, FRB20210505B, FRB20220207A, FRB20221022F y FRB20230717C. Eso no prueba que lo sean.
 - **Encendido rápido:** 62 de 450 estallidos con puntos de 0.983 ms (2 puntos: 589 km) y 1 más con puntos de 1.966 ms.
   Cambio después de ver los datos: se pide además que el salto se vea en 2 bandas o más, porque en FRB20230502A era una interferencia en una sola banda. Sin eso eran 112.
+
+## H12. ¿Pueden tres golpes normales pegados hacerse pasar por un eco raro? (31 dic 2026)
+Los datos de FRB20210922E y FRB20200401B ya se habían visto, y ya se sabía cómo ajustan tres pulsos con -4. Lo que no se ha corrido es esta prueba con golpes fabricados. La regla se guarda aquí antes de hacerlo (`triples.py`).
+
+**Parte 1. Triples al azar.** Se fabrican golpes triples con eco normal (-4 exacto), con el brillo de cada banda, el ancho y el ruido real de cada uno de los dos estallidos. Se miden con el mismo calibrador que se usó en los 266 (un pulso libre, un pulso con -4, ancho variable, dos pulsos). Dos recetas, 200 golpes de cada una por estallido:
+- *Medida:* las separaciones y los colores de los golpes 2 y 3 se sortean de los 25 estallidos dobles ya medidos (`forma.json`).
+- *Amplia:* separaciones de 1 a 18 ms y alturas de 0.1 a 1 (parejas en logaritmo), con un color que cambia como la frecuencia elevada a un número entre -3 y 3.
+
+"Tan raro como los reales" quiere decir: queda en la clase "no se explica", con exponente mayor que -2.5 y error de 0.3 o menos.
+- **Casi nunca imitan:** 2% o menos en las dos recetas. **Imitan fácil:** 10% o más en alguna. **En medio:** a veces.
+- **Control:** 100 golpes fabricados con el eco raro de verdad. Si el calibrador reconoce menos de la mitad, la parte 1 no sirve.
+
+**Parte 2. Duelo.** Para cada estallido se comparan dos explicaciones: (T) tres pulsos con -4, en la versión que mejor ajusta al real, y (R) eco raro con el número de pulsos que ya se informó (uno en FRB20210922E, dos en FRB20200401B). La vara es D = (χ² de R - χ² de T) / χ² reducido de R. Un D alto favorece a los tres pulsos.
+Se fabrican 120 golpes con cada explicación, se ajustan las dos a cada uno, y se mira dónde cae el D real.
+- pT = parte de los fabricados con T que dan un D igual o menor que el real. pR = parte de los fabricados con R que dan un D igual o mayor. Las dos con (1 + cuenta) / 121.
+- pT < 0.01 y pR ≥ 0.01: los tres pulsos con -4 quedan rechazados. pR < 0.01 y pT ≥ 0.01: queda rechazado el eco raro, y se corrige lo dicho. Las dos arriba: no se puede decidir. Las dos abajo: ninguna describe bien los datos.
+- **Segundo duelo, solo en FRB20210922E:** lo mismo, con R de dos pulsos. Se informa aparte.
+
+**Límite:** esto prueba tres pulsos que comparten eco y ancho propio. Más pulsos, o anchos distintos, quedan sin probar.
