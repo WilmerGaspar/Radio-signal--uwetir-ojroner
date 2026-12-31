@@ -22,7 +22,7 @@ for tit, *H, ex, ley, nota, tie, sale in TX.values():
     for x, (h, q) in zip((.02, .365, .68), H): fig.text(x, .835, h, fontsize=17, weight="bold"); fig.text(x, .745, q, fontsize=13, color=SOFT, linespacing=1.4)
     a = X[0]; a.axvspan(*Z, color=MUTE, alpha=.45, lw=0); a.axvline(-4, color=RED, lw=2.4); N = {}
     for p in sorted(P, key=lambda p: (p[3] != 3, p[1])): k = round(np.clip(p[1], -8, 1) / .25); N[k] = N.get(k, 0) + 1; a.plot(k * .25, N[k], "o", color=RED if p[3] == 3 else PEN, ms=8, mec="white", mew=.8)
-    a.set_ylim(0, max(N.values()) + 1.5); a.set_yticks([]); a.set_xticks([-8, -6, -4, -2, 0], ["−8", "−6", "−4", "−2", "0"]); a.set_xlabel(ex)
+    a.set_ylim(0, max(N.values()) + 1.5); a.set_yticks([]); a.set_xticks([-8, -6, -4, -2, 0, 1], ["≤ −8", "−6", "−4", "−2", "0", "≥ 1"]); a.set_xlabel(ex)
     a = X[1]; W = 19; cs = [3] * n[3] + [1] * n[1] + [2] * n[2] + [0] * n[0]; a.set_xlim(-.3, W + .2); a.set_ylim(-6.6, 14.2); a.axis("off"); a.set_aspect("equal", anchor="NW"); col = (MUTE, PEN, SKY, RED)
     for i, k in enumerate(cs): a.add_patch(plt.Rectangle((i % W, 13 - i // W), .82, .82, color=col[k], lw=0))
     for i, (c, t) in enumerate(zip((RED, PEN, SKY, MUTE), ley)): a.add_patch(plt.Rectangle((0, -2 - i * 1.4), .95, .95, color=c, lw=0)); a.text(1.6, -1.52 - i * 1.4, t, va="center")
