@@ -126,3 +126,4 @@ Se fabrican 120 golpes con cada explicación, se ajustan las dos a cada uno, y s
 - Con 120 fabricados, 0.008 es el valor más bajo posible: quiere decir que ninguno llegó.
 - Los fabricados de la parte 2 salen de la versión que mejor ajusta. Otra versión de tres pulsos, que ajuste peor al real, no se probó por separado.
 - El programa `triples.py` es el que se subió con la regla, sin cambios. Lo único que se rehízo después de ver los resultados es el dibujo.
+- **Defecto hallado en la revisión (31 dic 2026):** en la parte 1, las dos recetas usaban las mismas semillas, porque la semilla se armaba con el largo del nombre y "medida" y "amplia" tienen 6 letras. Los sorteos no eran del todo independientes. Se repitió la receta amplia con semillas nuevas: 0 de 400 tan raros. El resultado no cambia.

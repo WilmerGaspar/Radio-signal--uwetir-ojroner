@@ -1,0 +1,59 @@
+{
+"mediana": -3.67,
+"con_error_1_o_menos": 253,
+"clases": {
+"ok_minus4": 218,
+"ambiguous": 20,
+"two_components_preferred": 24,
+"unexplained": 4
+},
+"sin_explicar": [
+[
+"FRB20200401B",
+-2.01,
+0.11
+],
+[
+"FRB20210113E",
+-2.59,
+0.2
+],
+[
+"FRB20210922E",
+-1.41,
+0.16
+],
+[
+"FRB20220320B",
+-6.32,
+0.49
+]
+],
+"cambian": [
+[
+"FRB20190815B",
+"two_components_preferred",
+"ok_minus4"
+],
+[
+"FRB20210505B",
+"two_components_preferred",
+"ok_minus4"
+],
+[
+"FRB20210524B",
+"ambiguous",
+"ok_minus4"
+],
+[
+"FRB20211004E",
+"ambiguous",
+"ok_minus4"
+],
+[
+"FRB20220718B",
+"ok_minus4",
+"two_components_preferred"
+]
+]
+}

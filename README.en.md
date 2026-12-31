@@ -52,7 +52,8 @@ The four above are candidates, not discoveries. Their tails may not be plasma sc
 This check was designed after seeing the data (`dos_raros.py`, numbers in `dos_raros.json`). Component heights are free in each band and cannot be negative.
 
 - **The shallow index does not depend on the power-law fit.** With the tail measured separately in each band, the points still fall on a shallow line in both bursts. The reference burst FRB 20210415C, fitted with the same code, gives −4.03 ± 0.07, although its two highest bands lie above that line.
-- **FRB 20200401B has a second, weaker component 7.4 ms after the first** (χ² falls from 703.5 to 533.9 with 9 more parameters). Catalog 2 lists one. With it, α = −1.86 ± 0.12.
+- **A separately written measurement agrees** (`aparte.py`: raw file, 16 bands, exact time of each channel, numerical pulse template): −1.41 ± 0.13 for FRB 20210922E, −1.84 ± 0.10 for FRB 20200401B with two components, and −4.02 ± 0.06 for the reference burst. Three similar ordinary bursts give −3.7 to −4.6.
+- **FRB 20200401B has a second, weaker component about 7 ms after the first** (χ² falls from 703.5 to 533.9 with 9 more parameters). Catalog 2 lists one. With it, α = −1.86 ± 0.12.
 - **Three components with α = −4 do not explain them, at least when they share width and tail** (`triples.py`; the rule was written before running it, H12 in [HIPOTESIS.md](HIPOTESIS.md)). None of 800 random simulated triples ends up in the unexplained class, while 193 of 200 simulated shallow bursts do.
   Against the best-fitting three components at −4, none of 120 simulated bursts favours a free index as strongly as the data (p < 0.01 in each comparison). The margin is wide for FRB 20200401B and thin for FRB 20210922E when one pulse is assumed (D = 29.3, lowest simulated value 30.7).
 - **A simple shallow index is not a complete description either.** With the number of components reported above, both bursts also fall outside the 120 simulated shallow bursts (p < 0.01). FRB 20210922E passes, marginally (p = 0.017), with two components 1.45 ms apart and α = −1.46 ± 0.15. In FRB 20200401B something is still missing, perhaps another component or a tail that is not a pure exponential.
@@ -80,13 +81,13 @@ Clues about FRB 20210922E and FRB 20200401B, the two bursts that clearly depart 
 
 - **Once a ν⁻² delay is removed, the bands arrive together** (`tiempo.py`). In FRB 20200401B the eight bands agree with a weighted rms of 0.013 ms, with errors of 0.03 to 0.11 ms per band (ΔDM = +0.028 ± 0.003 from the catalogue value).
   In FRB 20210922E (ΔDM = +0.080 ± 0.008) the 778 MHz band is early by 0.25 ± 0.09 ms. This is marginal: χ² = 19.3 for 6 degrees of freedom, reached by 1 of 40 simulated bursts with no offset and by 2 of 20 ordinary bursts. An intrinsic delay that scales as ν⁻² could not be told apart from DM.
-- **The second component of FRB 20200401B comes 7.38 ± 0.10 ms after the first**, with about 10% of its height. It is compatible with a copy (same ratio in every band, p = 0.11), but two similar pulses would look the same.
+- **The second component of FRB 20200401B comes about 7 ms after the first**, with about 10% of its height. **Correction:** an earlier version said 7.38 ± 0.10 ms. That error only counted the noise: with the exact time of each channel the fits give 6.7 to 7.0 ms, depending on the details (`aparte.py`). It is compatible with a copy (same ratio in every band, p = 0.11), but two similar pulses would look the same.
 - **One burst cannot show whether the source moves.** That needs a repeat, and Catalog 2 lists none for either.
 - **None of the satellites checked shows a gamma-ray flash at that instant** (`satelites.py`). From 8 ms (GBM), 64 ms (BAT) or 50 ms (SPI-ACS) up to 8 s, nothing exceeds 2σ at the burst time, corrected for light travel to each satellite.
   - FRB 20210922E: visible to Fermi/GBM (19° from detector n8) and inside the coded field of view of Swift/BAT (34° off axis). One BAT quadrant has detector noise in 15–25 keV, so we use 50–350 keV and the other three quadrants. The archive has no INTEGRAL data at that time.
   - FRB 20200401B: behind the Earth for Fermi, and Swift pointed elsewhere. INTEGRAL/SPI-ACS was taking data, but the burst came from behind (153° from the axis), where it is less sensitive.
 - **This does not rule out a magnetar.** With the gamma-to-radio ratio of [SGR 1935+2154 in 2020](https://arxiv.org/abs/2005.10324), the flash would be about 4 × 10⁻¹¹ erg/cm², of order a thousand times below what GBM can see (rough 5σ limits for 1 s: 3 × 10⁻⁸ in 8–50 keV and 1 × 10⁻⁷ in 50–300 keV, assuming 100 cm² per detector and one typical photon energy per band).
-- **No catalogued X-ray or gamma-ray source lies at either position** (`catalogos.py`). The nearest are 0.5° away or more, about four times the CHIME position error. Chandra, XMM-Newton and NuSTAR have never pointed there, so a sensitive look is still missing.
+- **No catalogued X-ray or gamma-ray source lies at either position** (`catalogos.py`). The nearest are 0.5° away or more, about four times the CHIME position error. The HEASARC archive lists no Chandra, XMM-Newton or NuSTAR pointing there, so a sensitive look is still missing.
 - **Gravitational waves:** LIGO and Virgo were between observing runs on both dates ([O3 ended on 27 March 2020](https://en.wikipedia.org/wiki/List_of_gravitational_wave_observations), [O4 began on 24 May 2023](https://www.ligo.caltech.edu/news/ligo20230524)).
 
 Burst times are those of Catalog 2 (UTC at CHIME, infinite frequency): 2021-09-22 11:23:04.230 and 2020-04-01 01:31:38.869. As a check, the catalogue time of SGR 1935+2154 agrees with the published one to 0.3 ms.
@@ -95,6 +96,7 @@ Burst times are those of Catalog 2 (UTC at CHIME, infinite frequency): 2021-09-2
 - The two-component test was designed after seeing batch 1. Batch 2, which is fainter, did not confirm it at the level set in advance.
 - CHIME chose which bursts have measurable scattering by assuming −4, so the sample may lean towards that value.
 - The first two fits ignore the smearing inside each channel. Including it moves the overall median to −3.59 (−3.77 to −3.44).
+- That third fit leaves out one detail (`redondeo.py`): CHIME rounds each channel up to the next sample when dedispersing, which widens the pulse by up to 1 ms. Including it, the median is −3.67 and the classes change from 215/25/22/4 to 218/24/20/4. The four unexplained bursts are the same. The table is left as it was.
 - A tail that is not a pure exponential, as expected from an extended scattering medium, also makes the fitted index shallower (Pop et al. discuss this).
 - The data have a time resolution of 0.983 ms. Baseband data would settle the two-component question.
 - In a short literature search we found no other free measurement of the index over so many FRBs. We may have missed one.
@@ -102,7 +104,7 @@ Burst times are those of Catalog 2 (UTC at CHIME, infinite frequency): 2021-09-2
 ## Files
 - [`ley2_tabla.csv`](ley2_tabla.csv): the index of the 266 bursts with the three fits (m1, m2, and m3 with smearing), the Δχ² of each explanation, and the class.
 - `bandas_cat2/`: the eight bands of each burst, ready to fit.
-- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. `forma.py`, `forma_dibujo.py`: the source tests. `dos_raros.py`, `triples.py`, `triples_dibujo.py`: the closer look at the two clear candidates. `tiempo.py`, `satelites.py`, `catalogos.py`, `pistas_dibujo.py`: arrival times, satellites, catalogues and their figure. Comments are in Spanish.
+- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. `forma.py`, `forma_dibujo.py`: the source tests. `dos_raros.py`, `aparte.py`, `triples.py`, `triples_dibujo.py`: the closer look at the two clear candidates. `tiempo.py`, `satelites.py`, `catalogos.py`, `pistas_dibujo.py`: arrival times, satellites, catalogues and their figure. Comments are in Spanish.
 
 ## Also here
 - **Bursts rise fast and fall slowly.** In a Takens (delay) plot, 52 of 70 bursts lean to the positive side (p = 0.00003). This is, by algebra, almost the skewness function that Stinebring and Cordes used on pulsars in 1981.

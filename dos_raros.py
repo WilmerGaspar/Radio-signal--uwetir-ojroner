@@ -42,7 +42,7 @@ def dibujar(o, D):
     import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt; from matplotlib.lines import Line2D
     INK, SOFT, BLUE, RED, G = "#12193a", "#565b7a", "#1f3fc4", "#d11f2f", "#a9acbd"; plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "text.color": INK, "axes.edgecolor": SOFT, "xtick.color": SOFT, "ytick.color": SOFT, "font.size": 13})
     f = plt.figure(figsize=(16, 13.9), facecolor="white"); f.text(.05, .963, "Two CHIME bursts whose tail does not seem to follow ν⁻⁴", fontsize=27, weight="bold"); f.text(.05, .937, "Public Catalog 2 intensity data, eight bands, 0.983 ms samples. Error bars are 1σ, scaled by the residual scatter.", fontsize=15, color=SOFT)
-    for j, (nom, n, nota) in enumerate(((RAROS[0], 1, "one pulse"), (RAROS[1], 2, "with a weaker pulse 7.4 ms later"), (PATRON, 1, "one pulse (reference)"))):
+    for j, (nom, n, nota) in enumerate(((RAROS[0], 1, "one pulse"), (RAROS[1], 2, "two pulses, about 7 ms apart"), (PATRON, 1, "one pulse (reference)"))):
         L, F, U = (o[f"{nom} {n} {m}"] for m in ("libre", "fijo", "suelto")); nu, Y, dt = D[nom]["nu"], D[nom]["Y"], D[nom]["dt"]; x, w = .068 + j * .32, .262; assert n == 1 or L["separacion_ms"] == [7.38]
         f.text(x, .897, "FRB " + nom[3:], fontsize=20, weight="bold"); f.text(x, .875, f"α = −{-L['alfa']:.2f} ± {L['err']:.2f}, {nota}", fontsize=14.5)
         a = f.add_axes([x, .615, w, .225]); t, e, g = np.array(U["eco_ms"]), np.array(U["err_rel"]), np.geomspace(400, 800, 50)
