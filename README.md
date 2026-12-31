@@ -124,6 +124,27 @@ El caso más parecido con fuente conocida es el de un magnetar de nuestra galaxi
 
 Repetirlo: `forma.py` y `forma_dibujo.py`.
 
+## ¿Salieron juntas las notas? ¿Alguien más vio los dos golpes raros?
+![Hora de llegada de cada nota y rayos gamma en ese instante](pistas.png)
+
+Pistas sobre FRB20210922E y FRB20200401B, los dos que claramente no siguen el -4. Todo esto se pensó después de ver los datos: son pistas, no pruebas.
+
+- **Las notas llegaron juntas, una vez quitado el atraso del viaje** (`tiempo.py`). Los electrones del camino atrasan más a las graves: la de 400 MHz llegó 17 segundos (FRB20200401B) y 25 segundos (FRB20210922E) después de lo que habría llegado sin ellos.
+  En FRB20200401B, quitado eso, las ocho bandas coinciden con 0.013 ms de dispersión (cada una se mide con un error de 0.03 a 0.11 ms). En FRB20210922E la banda más aguda (778 MHz) se adelanta 0.25 ± 0.09 ms. Es dudoso: de 40 golpes fabricados con todo a la vez, 1 salió igual de disparejo, y de 20 estallidos normales, 2.
+  Un atraso de la propia fuente que creciera igual que el de los electrones no se podría distinguir.
+- **El segundo golpe de FRB20200401B llega 7.38 ± 0.10 ms después** y tiene cerca del 10% de la altura del primero. Es compatible con una copia (misma proporción en todas las bandas, p = 0.11), pero dos golpes distintos y parecidos darían lo mismo. En ese tiempo la luz recorre 2213 km.
+- **Si la fuente se mueve, un solo estallido no lo dice.** Haría falta que se repitiera, y ninguno de los dos se repite en el Catálogo 2.
+- **Ningún satélite revisado vio un destello de rayos gamma en ese instante** (`satelites.py`). En escalas de 8 milésimas (Fermi), 64 (Swift) o 50 (INTEGRAL) hasta 8 segundos, nada pasa de 2 sigmas a la hora del golpe.
+  - FRB20210922E: Fermi/GBM lo tenía a la vista, y Swift/BAT dentro de su campo, a 34 grados del centro. Swift tiene ruido propio en 15-25 keV en uno de sus cuatro cuadrantes; por eso se usan 50-350 keV y los otros tres cuadrantes. INTEGRAL no tiene datos a esa hora.
+  - FRB20200401B: a Fermi se lo tapaba la Tierra y Swift apuntaba a otro lado. INTEGRAL/SPI-ACS, que ve casi todo el cielo, estaba midiendo, pero el golpe le llegó por detrás, donde es menos sensible.
+- **Que no se viera no descarta un magnetar.** Si la proporción entre gamma y radio fuera la de [SGR 1935+2154 en 2020](https://arxiv.org/abs/2005.10324), el destello sería de unos 4 × 10^-11 erg/cm², del orden de mil veces menos de lo que Fermi alcanza a ver (límites aproximados para 1 segundo: 3 × 10^-8 en 8-50 keV y 1 × 10^-7 en 50-300 keV).
+- **No hay nada de rayos X o gamma catalogado en esas posiciones** (`catalogos.py`). Lo más cercano queda a 0.5 grados o más, unas cuatro veces el error de CHIME. Chandra, XMM-Newton y NuSTAR nunca apuntaron ahí, así que falta mirar con un telescopio sensible.
+- **Ondas gravitacionales:** LIGO y Virgo no estaban en temporada de observación en ninguna de las dos fechas ([una terminó el 27 de marzo de 2020](https://en.wikipedia.org/wiki/List_of_gravitational_wave_observations), [la siguiente empezó el 24 de mayo de 2023](https://www.ligo.caltech.edu/news/ligo20230524)).
+
+Las horas son las del Catálogo 2 (UTC en CHIME, a frecuencia infinita): 2021-09-22 11:23:04.230 y 2020-04-01 01:31:38.869. Como control, la hora que da el catálogo para SGR 1935+2154 coincide con la publicada a 0.3 ms.
+
+Repetirlo: `tiempo.py`, `satelites.py` (baja unos 180 MB de la NASA), `catalogos.py` y `pistas_dibujo.py`.
+
 ## ¿De qué estaba hecho lo que dio el golpe?
 Se buscó en archivos públicos con el estallido mejor ubicado de los 97: **FRB20190425A**. Su galaxia candidata es UGC 10667, a unos 450 millones de años luz
 ([Bhardwaj y otros](https://arxiv.org/abs/2310.10018), [Panther y otros](https://arxiv.org/abs/2212.00954)).

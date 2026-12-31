@@ -69,6 +69,24 @@ So a shallow index is the simplest description of these data, not the only one. 
 None of this is new physics. With finer data, others have reached much smaller sizes in other bursts, [1.9 km](https://arxiv.org/abs/2312.14133) and [30 m](https://arxiv.org/abs/2105.10987), neglecting relativistic effects.
 The Galactic magnetar [SGR 1935+2154](https://arxiv.org/abs/2005.10324) also gave two pulses with very different spectra in 2020, 28.9 ms apart. That is a similarity, not evidence.
 
+## Did all the notes leave together? Did anyone else see the bursts?
+![Arrival time of each band, and gamma rays at the same instant](pistas_en.png)
+
+Clues about FRB 20210922E and FRB 20200401B, the two bursts that clearly depart from −4. All of this was designed after seeing the data.
+
+- **Once a ν⁻² delay is removed, the bands arrive together** (`tiempo.py`). In FRB 20200401B the eight bands agree with a weighted rms of 0.013 ms, with errors of 0.03 to 0.11 ms per band (ΔDM = +0.028 ± 0.003 from the catalogue value).
+  In FRB 20210922E (ΔDM = +0.080 ± 0.008) the 778 MHz band is early by 0.25 ± 0.09 ms. This is marginal: χ² = 19.3 for 6 degrees of freedom, reached by 1 of 40 simulated bursts with no offset and by 2 of 20 ordinary bursts. An intrinsic delay that scales as ν⁻² could not be told apart from DM.
+- **The second component of FRB 20200401B comes 7.38 ± 0.10 ms after the first**, with about 10% of its height. It is compatible with a copy (same ratio in every band, p = 0.11), but two similar pulses would look the same.
+- **One burst cannot show whether the source moves.** That needs a repeat, and Catalog 2 lists none for either.
+- **None of the satellites checked shows a gamma-ray flash at that instant** (`satelites.py`). From 8 ms (GBM), 64 ms (BAT) or 50 ms (SPI-ACS) up to 8 s, nothing exceeds 2σ at the burst time, corrected for light travel to each satellite.
+  - FRB 20210922E: visible to Fermi/GBM (19° from detector n8) and inside the coded field of view of Swift/BAT (34° off axis). One BAT quadrant has detector noise in 15–25 keV, so we use 50–350 keV and the other three quadrants. The archive has no INTEGRAL data at that time.
+  - FRB 20200401B: behind the Earth for Fermi, and Swift pointed elsewhere. INTEGRAL/SPI-ACS was taking data, but the burst came from behind (153° from the axis), where it is less sensitive.
+- **This does not rule out a magnetar.** With the gamma-to-radio ratio of [SGR 1935+2154 in 2020](https://arxiv.org/abs/2005.10324), the flash would be about 4 × 10⁻¹¹ erg/cm², of order a thousand times below what GBM can see (rough 5σ limits for 1 s: 3 × 10⁻⁸ in 8–50 keV and 1 × 10⁻⁷ in 50–300 keV, assuming 100 cm² per detector and one typical photon energy per band).
+- **No catalogued X-ray or gamma-ray source lies at either position** (`catalogos.py`). The nearest are 0.5° away or more, about four times the CHIME position error. Chandra, XMM-Newton and NuSTAR have never pointed there, so a sensitive look is still missing.
+- **Gravitational waves:** LIGO and Virgo were between observing runs on both dates ([O3 ended on 27 March 2020](https://en.wikipedia.org/wiki/List_of_gravitational_wave_observations), [O4 began on 24 May 2023](https://www.ligo.caltech.edu/news/ligo20230524)).
+
+Burst times are those of Catalog 2 (UTC at CHIME, infinite frequency): 2021-09-22 11:23:04.230 and 2020-04-01 01:31:38.869. As a check, the catalogue time of SGR 1935+2154 agrees with the published one to 0.3 ms.
+
 ## Limits
 - The two-component test was designed after seeing batch 1. Batch 2, which is fainter, did not confirm it at the level set in advance.
 - CHIME chose which bursts have measurable scattering by assuming −4, so the sample may lean towards that value.
@@ -80,7 +98,7 @@ The Galactic magnetar [SGR 1935+2154](https://arxiv.org/abs/2005.10324) also gav
 ## Files
 - [`ley2_tabla.csv`](ley2_tabla.csv): the index of the 266 bursts with the three fits (m1, m2, and m3 with smearing), the Δχ² of each explanation, and the class.
 - `bandas_cat2/`: the eight bands of each burst, ready to fit.
-- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. `forma.py`, `forma_dibujo.py`: the source tests. `dos_raros.py`: the closer look at the two clear candidates. Comments are in Spanish.
+- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. `forma.py`, `forma_dibujo.py`: the source tests. `dos_raros.py`: the closer look at the two clear candidates. `tiempo.py`, `satelites.py`, `catalogos.py`, `pistas_dibujo.py`: arrival times, satellites, catalogues and their figure. Comments are in Spanish.
 
 ## Also here
 - **Bursts rise fast and fall slowly.** In a Takens (delay) plot, 52 of 70 bursts lean to the positive side (p = 0.00003). This is, by algebra, almost the skewness function that Stinebring and Cordes used on pulsars in 1981.
