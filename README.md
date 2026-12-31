@@ -98,6 +98,7 @@ Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error d
   - **¿Y si son tres golpes normales pegados?** ([figura](triples.png); `triples.py`; la regla se escribió antes, H12 en [HIPOTESIS.md](HIPOTESIS.md).) De 800 triples fabricados al azar con -4, ninguno quedó "sin explicar". El calibrador sí reconoció 193 de 200 ecos raros fabricados.
     En el duelo contra los tres pulsos con -4 que mejor imitan a cada uno, ninguno de 120 fabricados se parece tanto a un eco raro como el real. En FRB20200401B queda lejos; en FRB20210922E, contando un solo pulso, queda apenas afuera (29.3 contra 30.7).
   - **Pero el eco raro sencillo tampoco lo describe todo.** Con el número de pulsos que se había informado, los dos reales también quedan fuera de los 120 fabricados con eco raro. FRB20210922E pasa la prueba, por poco (p = 0.017), si se cuentan dos pulsos separados 1.45 ms; el exponente casi no cambia: -1.46 ± 0.15. En FRB20200401B falta algo que no se sabe qué es: podría ser otro golpe, o un eco que no es una exponencial pura.
+  - **Exponentes así de bajos ya se habían publicado en otros estallidos.** Con el telescopio ASKAP, entre 0.8 y 1.7 GHz, [Scott y otros (2025)](https://arxiv.org/abs/2505.17497) midieron libre el exponente en 36 estallidos (15 con buen ajuste). Dos de un solo pulso dan -1.45 ± 0.2 (FRB20200430A) y -2.10 ± 0.03 (FRB20220918A). Los dos de aquí no son los primeros; lo que falta saber es por qué pasa.
 - Los dos valores más extremos de la tabla no son exponentes de verdad: FRB20181223A (-12, el tope del ajuste) y FRB20230825F (+3.5) son ajustes malos de un solo pulso, con apenas 4 bandas.
 
 **Límites:**
@@ -107,7 +108,7 @@ Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error d
 - A ese tercer ajuste le falta un detalle (`redondeo.py`): CHIME alinea cada canal redondeando al punto siguiente, y eso ensancha el pulso hasta 1 ms. Contándolo, la mediana da -3.67 y los grupos quedan en 218, 24, 20 y 4 (en vez de 215, 25, 22 y 4). Los 4 que no se explican son los mismos. La tabla se deja como estaba.
 - Una nube gruesa hace una cola que no es exponencial pura, y eso también baja el exponente medido (lo comentan [Pop y otros](https://arxiv.org/abs/2610.34848)). En púlsares ya se conocen exponentes más bajos que 4 ([LOFAR](https://arxiv.org/abs/1706.04205)).
 - Los puntos son de 1 ms. Para saber si de verdad hay dos pulsos hacen falta datos más finos (los de banda base de CHIME).
-- En una búsqueda corta no apareció otra medida libre del exponente en tantos estallidos. Nadie de fuera ha revisado esta.
+- Otros ya midieron libre el exponente en menos estallidos: 36 con ASKAP ([Scott y otros](https://arxiv.org/abs/2505.17497)) y 8 de una misma fuente con LOFAR, de -4.5 a -1.7 y con errores grandes ([Gopinath y otros](https://arxiv.org/abs/2305.06393)). En una búsqueda corta no apareció otra con tantos como aquí. Nadie de fuera ha revisado esta.
 
 La tabla con los 266 está en [`ley2_tabla.csv`](ley2_tabla.csv). Repetirlo: `ley2_grande.py --bajar`, `ley2_grande.py --medir`, `ley2_analisis.py`, `ley2_candidatos.py` (y con `--calibrar` y `--control`); lo mismo con `--b` para la segunda tanda; al final `ley2_juntas.py` y `ley2_dibujo.py`.
 
