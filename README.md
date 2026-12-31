@@ -94,7 +94,9 @@ Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error d
 - **Los dos claros, vistos de cerca** ([figura](two_bursts.png), en inglés; `dos_raros.py`). Esta prueba se pensó después de ver los datos.
   - El eco se midió banda por banda, sin suponer ninguna ley, y sigue creciendo menos de lo debido en los dos. La pieza patrón, FRB20210415C, da -4.03 ± 0.07 con el mismo programa, aunque sus dos bandas más agudas quedan por encima de esa recta.
   - FRB20200401B trae un segundo pulso más débil, 7.4 ms después del primero. El Catálogo 2 lista uno solo. Contándolo, el exponente queda en -1.86 ± 0.12.
-  - Tres pulsos pegados con -4 no quedan descartados. En FRB20210922E ajustan casi igual que un pulso con exponente libre, pero con 17 parámetros más. En FRB20200401B ajustan peor que dos pulsos con exponente libre.
+  - **¿Y si son tres golpes normales pegados?** ([figura](triples.png); `triples.py`; la regla se escribió antes, H12 en [HIPOTESIS.md](HIPOTESIS.md).) De 800 triples fabricados al azar con -4, ninguno quedó "sin explicar". El calibrador sí reconoció 193 de 200 ecos raros fabricados.
+    En el duelo contra los tres pulsos con -4 que mejor imitan a cada uno, ninguno de 120 fabricados se parece tanto a un eco raro como el real. En FRB20200401B queda lejos; en FRB20210922E, contando un solo pulso, queda apenas afuera (29.3 contra 30.7).
+  - **Pero el eco raro sencillo tampoco lo describe todo.** Con el número de pulsos que se había informado, los dos reales también quedan fuera de los 120 fabricados con eco raro. FRB20210922E pasa la prueba, por poco (p = 0.017), si se cuentan dos pulsos separados 1.45 ms; el exponente casi no cambia: -1.46 ± 0.15. En FRB20200401B falta algo que no se sabe qué es: podría ser otro golpe, o un eco que no es una exponencial pura.
 - Los dos valores más extremos de la tabla no son exponentes de verdad: FRB20181223A (-12, el tope del ajuste) y FRB20230825F (+3.5) son ajustes malos de un solo pulso, con apenas 4 bandas.
 
 **Límites:**

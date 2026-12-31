@@ -116,3 +116,13 @@ Se fabrican 120 golpes con cada explicación, se ajustan las dos a cada uno, y s
 - **Segundo duelo, solo en FRB20210922E:** lo mismo, con R de dos pulsos. Se informa aparte.
 
 **Límite:** esto prueba tres pulsos que comparten eco y ancho propio. Más pulsos, o anchos distintos, quedan sin probar.
+
+### Resultados de H12 (31 dic 2026)
+- **Parte 1: casi nunca imitan.** 0 de 800 triples al azar salieron tan raros como los reales (0 de 200 en cada receta y estallido).
+- **Control:** el calibrador reconoció 100 de 100 ecos raros fabricados en FRB20210922E y 93 de 100 en FRB20200401B.
+- **Parte 2, FRB20200401B (eco raro con dos pulsos):** D real -41.1. Los fabricados con tres pulsos normales van de 29.3 a 107.3 y los de eco raro de -152.3 a -46.5. pT = 0.008 y pR = 0.008: **ninguna de las dos describe bien los datos.** El real queda mucho más cerca del eco raro.
+- **Parte 2, FRB20210922E (eco raro con un pulso):** D real 29.3. Tres normales, de 30.7 a 102.0; eco raro, de -32.2 a 19.9. pT = 0.008 y pR = 0.008: **ninguna de las dos.** Queda entre los dos montones, pegado al borde de los tres normales.
+- **Segundo duelo, FRB20210922E (eco raro con dos pulsos):** D real -14.5. Tres normales, de 4.1 a 57.7; eco raro, de -79.5 a -7.6. pT = 0.008 y pR = 0.017: **tres pulsos con -4, rechazados.** El eco raro pasa por poco.
+- Con 120 fabricados, 0.008 es el valor más bajo posible: quiere decir que ninguno llegó.
+- Los fabricados de la parte 2 salen de la versión que mejor ajusta. Otra versión de tres pulsos, que ajuste peor al real, no se probó por separado.
+- El programa `triples.py` es el que se subió con la regla, sin cambios. Lo único que se rehízo después de ver los resultados es el dibujo.

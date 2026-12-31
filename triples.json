@@ -1,0 +1,144 @@
+{
+"azar": {
+"FRB20210922E medida": {
+"piezas": 200,
+"tan_raros": 0,
+"clases": [
+126,
+74,
+0,
+0
+],
+"alfa_mediana": -3.95,
+"alfa_90": [
+-10.66,
+-1.62
+]
+},
+"FRB20210922E amplia": {
+"piezas": 200,
+"tan_raros": 0,
+"clases": [
+121,
+76,
+3,
+0
+],
+"alfa_mediana": -3.35,
+"alfa_90": [
+-6.52,
+-0.92
+]
+},
+"FRB20210922E control": {
+"piezas": 100,
+"tan_raros": 100,
+"clases": [
+0,
+0,
+0,
+100
+],
+"alfa_mediana": -1.42,
+"alfa_90": [
+-1.65,
+-1.21
+]
+},
+"FRB20200401B medida": {
+"piezas": 200,
+"tan_raros": 0,
+"clases": [
+107,
+93,
+0,
+0
+],
+"alfa_mediana": -4.14,
+"alfa_90": [
+-12.0,
+-1.78
+]
+},
+"FRB20200401B amplia": {
+"piezas": 200,
+"tan_raros": 0,
+"clases": [
+123,
+75,
+2,
+0
+],
+"alfa_mediana": -3.67,
+"alfa_90": [
+-6.11,
+-1.82
+]
+},
+"FRB20200401B control": {
+"piezas": 100,
+"tan_raros": 93,
+"clases": [
+0,
+1,
+6,
+93
+],
+"alfa_mediana": -1.95,
+"alfa_90": [
+-2.2,
+-1.69
+]
+}
+},
+"duelo": {
+"FRB20210922E, eco raro con 1": {
+"D_real": 29.3,
+"D_si_fueran_tres_normales": [
+47.5,
+70.6,
+93.5
+],
+"D_si_fuera_eco_raro": [
+-16.5,
+-2.8,
+14.4
+],
+"pT": 0.0083,
+"pR": 0.0083,
+"veredicto": "ninguna describe bien los datos"
+},
+"FRB20200401B, eco raro con 2": {
+"D_real": -41.1,
+"D_si_fueran_tres_normales": [
+43.6,
+70.2,
+89.7
+],
+"D_si_fuera_eco_raro": [
+-124.0,
+-85.5,
+-54.9
+],
+"pT": 0.0083,
+"pR": 0.0083,
+"veredicto": "ninguna describe bien los datos"
+},
+"FRB20210922E, eco raro con 2": {
+"D_real": -14.5,
+"D_si_fueran_tres_normales": [
+20.3,
+34.3,
+49.5
+],
+"D_si_fuera_eco_raro": [
+-70.6,
+-48.8,
+-25.5
+],
+"pT": 0.0083,
+"pR": 0.0165,
+"veredicto": "tres pulsos con -4, rechazados"
+}
+}
+}

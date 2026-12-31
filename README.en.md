@@ -53,9 +53,13 @@ This check was designed after seeing the data (`dos_raros.py`, numbers in `dos_r
 
 - **The shallow index does not depend on the power-law fit.** With the tail measured separately in each band, the points still fall on a shallow line in both bursts. The reference burst FRB 20210415C, fitted with the same code, gives −4.03 ± 0.07, although its two highest bands lie above that line.
 - **FRB 20200401B has a second, weaker component 7.4 ms after the first** (χ² falls from 703.5 to 533.9 with 9 more parameters). Catalog 2 lists one. With it, α = −1.86 ± 0.12.
-- **Three components with α = −4 are not ruled out.** For FRB 20210922E they fit about as well as one pulse with a free index (χ² = 714.6 for 546 degrees of freedom, against 753.8 for 563), at the cost of 17 more parameters. For FRB 20200401B they fit worse than two components with a free index (581.8 for 450, against 533.9 for 458).
+- **Three components with α = −4 do not explain them, at least when they share width and tail** (`triples.py`; the rule was written before running it, H12 in [HIPOTESIS.md](HIPOTESIS.md)). None of 800 random simulated triples ends up in the unexplained class, while 193 of 200 simulated shallow bursts do.
+  Against the best-fitting three components at −4, none of 120 simulated bursts favours a free index as strongly as the data (p < 0.01 in each comparison). The margin is wide for FRB 20200401B and thin for FRB 20210922E when one pulse is assumed (D = 29.3, lowest simulated value 30.7).
+- **A simple shallow index is not a complete description either.** With the number of components reported above, both bursts also fall outside the 120 simulated shallow bursts (p < 0.01). FRB 20210922E passes, marginally (p = 0.017), with two components 1.45 ms apart and α = −1.46 ± 0.15. In FRB 20200401B something is still missing, perhaps another component or a tail that is not a pure exponential.
 
-So a shallow index is the simplest description of these data, not the only one. Finer time resolution would tell them apart.
+![Three ordinary components against a shallow index](triples_en.png)
+
+More than three components, or components with different widths, were not tested. Baseband data would show what is missing.
 
 ## What can be said about the source
 ![What can be said about the source](forma_en.png)
@@ -98,7 +102,7 @@ Burst times are those of Catalog 2 (UTC at CHIME, infinite frequency): 2021-09-2
 ## Files
 - [`ley2_tabla.csv`](ley2_tabla.csv): the index of the 266 bursts with the three fits (m1, m2, and m3 with smearing), the Δχ² of each explanation, and the class.
 - `bandas_cat2/`: the eight bands of each burst, ready to fit.
-- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. `forma.py`, `forma_dibujo.py`: the source tests. `dos_raros.py`: the closer look at the two clear candidates. `tiempo.py`, `satelites.py`, `catalogos.py`, `pistas_dibujo.py`: arrival times, satellites, catalogues and their figure. Comments are in Spanish.
+- `ley2_grande.py`, `ley2_analisis.py`, `ley2_candidatos.py`, `ley2_juntas.py`, `ley2_dibujo.py`: download, measurement, tests, summary and figure. `forma.py`, `forma_dibujo.py`: the source tests. `dos_raros.py`, `triples.py`, `triples_dibujo.py`: the closer look at the two clear candidates. `tiempo.py`, `satelites.py`, `catalogos.py`, `pistas_dibujo.py`: arrival times, satellites, catalogues and their figure. Comments are in Spanish.
 
 ## Also here
 - **Bursts rise fast and fall slowly.** In a Takens (delay) plot, 52 of 70 bursts lean to the positive side (p = 0.00003). This is, by algebra, almost the skewness function that Stinebring and Cordes used on pulsars in 1981.
