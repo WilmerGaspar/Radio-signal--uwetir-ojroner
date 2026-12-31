@@ -1,0 +1,357 @@
+{
+"FRB20210922E 1 libre": {
+"pulsos": 1,
+"modo": "libre",
+"chi2": 753.8,
+"gl": 563,
+"BIC": 887.6,
+"separacion_ms": [],
+"ancho_ms": 0.9,
+"altura_2o": null,
+"alfa": -1.406,
+"err": 0.156,
+"tau600": 2.904
+},
+"FRB20210922E 1 fijo": {
+"pulsos": 1,
+"modo": "fijo",
+"chi2": 1056.5,
+"gl": 564,
+"BIC": 1183.9,
+"separacion_ms": [],
+"ancho_ms": 1.09,
+"altura_2o": null,
+"tau600": 2.371
+},
+"FRB20210922E 1 suelto": {
+"pulsos": 1,
+"modo": "suelto",
+"chi2": 742.6,
+"gl": 557,
+"BIC": 914.6,
+"separacion_ms": [],
+"ancho_ms": 0.9,
+"altura_2o": null,
+"eco_ms": [
+5.137,
+3.992,
+3.326,
+3.007,
+2.572,
+2.598,
+2.349,
+1.831
+],
+"err_rel": [
+0.08,
+0.072,
+0.064,
+0.041,
+0.05,
+0.041,
+0.073,
+0.095
+]
+},
+"FRB20200401B 1 libre": {
+"pulsos": 1,
+"modo": "libre",
+"chi2": 703.5,
+"gl": 467,
+"BIC": 833.5,
+"separacion_ms": [],
+"ancho_ms": 0.23,
+"altura_2o": null,
+"alfa": -1.945,
+"err": 0.116,
+"tau600": 2.613
+},
+"FRB20200401B 1 fijo": {
+"pulsos": 1,
+"modo": "fijo",
+"chi2": 1032.1,
+"gl": 468,
+"BIC": 1155.9,
+"separacion_ms": [],
+"ancho_ms": 0.41,
+"altura_2o": null,
+"tau600": 1.77
+},
+"FRB20200401B 1 suelto": {
+"pulsos": 1,
+"modo": "suelto",
+"chi2": 696.2,
+"gl": 461,
+"BIC": 863.3,
+"separacion_ms": [],
+"ancho_ms": 0.24,
+"altura_2o": null,
+"eco_ms": [
+5.247,
+4.031,
+3.382,
+2.669,
+2.524,
+2.119,
+2.033,
+1.515
+],
+"err_rel": [
+0.037,
+0.034,
+0.04,
+0.038,
+0.053,
+0.066,
+0.09,
+0.245
+]
+},
+"FRB20210415C 1 libre": {
+"pulsos": 1,
+"modo": "libre",
+"chi2": 1697.8,
+"gl": 731,
+"BIC": 1836.9,
+"separacion_ms": [],
+"ancho_ms": 1.24,
+"altura_2o": null,
+"alfa": -4.034,
+"err": 0.075,
+"tau600": 6.652
+},
+"FRB20210415C 1 fijo": {
+"pulsos": 1,
+"modo": "fijo",
+"chi2": 1698.2,
+"gl": 732,
+"BIC": 1830.7,
+"separacion_ms": [],
+"ancho_ms": 1.24,
+"altura_2o": null,
+"tau600": 6.688
+},
+"FRB20210415C 1 suelto": {
+"pulsos": 1,
+"modo": "suelto",
+"chi2": 1592.6,
+"gl": 725,
+"BIC": 1771.4,
+"separacion_ms": [],
+"ancho_ms": 1.23,
+"altura_2o": null,
+"eco_ms": [
+30.318,
+16.946,
+11.177,
+7.391,
+6.035,
+4.406,
+4.131,
+3.003
+],
+"err_rel": [
+0.028,
+0.015,
+0.017,
+0.019,
+0.038,
+0.032,
+0.074,
+0.071
+]
+},
+"FRB20200401B 2 suelto": {
+"pulsos": 2,
+"modo": "suelto",
+"chi2": 527.0,
+"gl": 452,
+"BIC": 749.8,
+"separacion_ms": [
+7.42
+],
+"ancho_ms": 0.32,
+"altura_2o": [
+0.054,
+0.076,
+0.1,
+0.08,
+0.133,
+0.156,
+0.095,
+0.127
+],
+"eco_ms": [
+4.708,
+3.539,
+2.935,
+2.417,
+2.228,
+1.9,
+1.855,
+1.351
+],
+"err_rel": [
+0.048,
+0.037,
+0.04,
+0.036,
+0.05,
+0.06,
+0.081,
+0.217
+]
+},
+"FRB20210922E 2 libre": {
+"pulsos": 2,
+"modo": "libre",
+"chi2": 696.4,
+"gl": 554,
+"BIC": 887.5,
+"separacion_ms": [
+1.45
+],
+"ancho_ms": 0.41,
+"altura_2o": [
+1.138,
+0.65,
+0.614,
+0.803,
+0.714,
+0.865,
+0.78,
+0.474
+],
+"alfa": -1.46,
+"err": 0.151,
+"tau600": 2.879
+},
+"FRB20210922E 2 fijo": {
+"pulsos": 2,
+"modo": "fijo",
+"chi2": 782.1,
+"gl": 555,
+"BIC": 966.9,
+"separacion_ms": [
+4.19
+],
+"ancho_ms": 1.19,
+"altura_2o": [
+0.011,
+0.035,
+0.124,
+0.177,
+0.188,
+0.233,
+0.21,
+0.202
+],
+"tau600": 1.365
+},
+"FRB20210922E 3 libre": {
+"pulsos": 3,
+"modo": "libre",
+"chi2": 665.8,
+"gl": 545,
+"BIC": 914.2,
+"separacion_ms": [
+1.52,
+5.36
+],
+"ancho_ms": 0.49,
+"altura_2o": null,
+"alfa": -1.442,
+"err": 0.291,
+"tau600": 2.348
+},
+"FRB20210922E 3 fijo": {
+"pulsos": 3,
+"modo": "fijo",
+"chi2": 714.6,
+"gl": 546,
+"BIC": 956.7,
+"separacion_ms": [
+1.84,
+5.0
+],
+"ancho_ms": 0.96,
+"altura_2o": null,
+"tau600": 1.288
+},
+"FRB20200401B 2 libre": {
+"pulsos": 2,
+"modo": "libre",
+"chi2": 533.9,
+"gl": 458,
+"BIC": 719.6,
+"separacion_ms": [
+7.38
+],
+"ancho_ms": 0.32,
+"altura_2o": [
+0.077,
+0.072,
+0.095,
+0.076,
+0.135,
+0.156,
+0.103,
+0.126
+],
+"alfa": -1.857,
+"err": 0.122,
+"tau600": 2.335
+},
+"FRB20200401B 2 fijo": {
+"pulsos": 2,
+"modo": "fijo",
+"chi2": 831.3,
+"gl": 459,
+"BIC": 1010.9,
+"separacion_ms": [
+2.48
+],
+"ancho_ms": 0.4,
+"altura_2o": [
+0.0,
+0.0,
+0.046,
+0.095,
+0.195,
+0.265,
+0.295,
+0.173
+],
+"tau600": 1.554
+},
+"FRB20200401B 3 libre": {
+"pulsos": 3,
+"modo": "libre",
+"chi2": 490.5,
+"gl": 449,
+"BIC": 731.9,
+"separacion_ms": [
+6.98,
+10.12
+],
+"ancho_ms": 0.33,
+"altura_2o": null,
+"alfa": -1.804,
+"err": 0.121,
+"tau600": 2.296
+},
+"FRB20200401B 3 fijo": {
+"pulsos": 3,
+"modo": "fijo",
+"chi2": 581.8,
+"gl": 450,
+"BIC": 817.1,
+"separacion_ms": [
+2.46,
+7.31
+],
+"ancho_ms": 0.45,
+"altura_2o": null,
+"tau600": 1.371
+}
+}

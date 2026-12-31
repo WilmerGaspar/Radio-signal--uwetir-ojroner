@@ -91,6 +91,10 @@ Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error d
 - **25 se explican claramente mejor con dos pulsos pegados.** En 135 pulsos sencillos fabricados que tampoco cabían, eso no pasó nunca. El Catálogo 2 trae cada uno como un solo pulso.
 - **22 quedan en duda.** El ajuste de dos pulsos los arregla, pero eso solo no prueba mucho: también arregla 62 de esos 135 fabricados.
 - **4 no se explican** ni con dos pulsos ni con un ancho que cambie con la frecuencia. Dos son claros: FRB20210922E (-1.4 ± 0.2) y FRB20200401B (-1.9 ± 0.1). Dos están en el límite: FRB20210113E (-2.6 ± 0.2) y FRB20220320B (-6.3 ± 0.5; su cola grave no cabe en la ventana de los datos). Son candidatos, no descubrimientos.
+- **Los dos claros, vistos de cerca** ([figura](two_bursts.png), en inglés; `dos_raros.py`). Esta prueba se pensó después de ver los datos.
+  - El eco se midió banda por banda, sin suponer ninguna ley, y sigue creciendo menos de lo debido en los dos. La pieza patrón, FRB20210415C, da -4.03 ± 0.07 con el mismo programa, aunque sus dos bandas más agudas quedan por encima de esa recta.
+  - FRB20200401B trae un segundo pulso más débil, 7.4 ms después del primero. El Catálogo 2 lista uno solo. Contándolo, el exponente queda en -1.86 ± 0.12.
+  - Tres pulsos pegados con -4 no quedan descartados. En FRB20210922E ajustan casi igual que un pulso con exponente libre, pero con 17 parámetros más. En FRB20200401B ajustan peor que dos pulsos con exponente libre.
 - Los dos valores más extremos de la tabla no son exponentes de verdad: FRB20181223A (-12, el tope del ajuste) y FRB20230825F (+3.5) son ajustes malos de un solo pulso, con apenas 4 bandas.
 
 **Límites:**
