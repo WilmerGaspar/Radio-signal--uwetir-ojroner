@@ -132,3 +132,8 @@ Se fabrican 120 golpes con cada explicación, se ajustan las dos a cada uno, y s
 - Los fabricados de la parte 2 salen de la versión que mejor ajusta. Otra versión de tres pulsos, que ajuste peor al real, no se probó por separado.
 - El programa `triples.py` es el que se subió con la regla, sin cambios. Lo único que se rehízo después de ver los resultados es el dibujo.
 - **Defecto hallado en la revisión (31 dic 2026):** en la parte 1, las dos recetas usaban las mismas semillas, porque la semilla se armaba con el largo del nombre y "medida" y "amplia" tienen 6 letras. Los sorteos no eran del todo independientes. Se repitió la receta amplia con semillas nuevas: 0 de 400 tan raros. El resultado no cambia.
+- **Segundo defecto, hallado el 1 ene 2027:** la búsqueda del mejor ajuste partía de pocos puntos. Se agregaron arranques en `ley2_candidatos.py` (parte 1) y en `dos_raros.py` y `triples.py` (parte 2), y se repitieron las dos partes completas. Las reglas no se tocaron.
+  - Parte 1: igual, 0 de 800; el control, 193 de 200.
+  - Parte 2, primer duelo de cada estallido: igual. Los números de los dos estallidos reales tampoco cambian.
+  - **Segundo duelo, FRB20210922E (eco raro con dos pulsos): cambia el veredicto.** Tres de los 120 fabricados con eco raro estaban mal ajustados, y uno de ellos era el único que llegaba al real (daba -7.6; bien ajustado da -29.1). Ahora los de eco raro van de -79.5 a -17.0 y el real sigue en -14.5: pR = 0.008 en vez de 0.017. Por la regla escrita antes, **ninguna de las dos describe bien los datos.** El margen es chico.
+  - Los 14 fabricados más cercanos al real en cada duelo se buscaron otra vez desde 45 puntos al azar, y no se movieron.

@@ -6,7 +6,7 @@ from concurrent.futures import ProcessPoolExecutor
 from dos_raros import RAROS, ajuste, leer
 from ley2_candidatos import ajustar, pulso, OS, K
 from comparar_catalogo import leer_catalogo
-PARES = [(1., 2.), (1., 5.), (2., 5.), (2., 7.4), (3.5, 7.4), (2., 11.), (5., 11.), (7.4, 11.), (3.5, 18.)]; UNO = [(s,) for s in (1., 2., 5., 7.4)]
+PARES = [(1., 2.), (1., 5.), (2., 5.), (2., 7.4), (3.5, 7.4), (2., 11.), (5., 11.), (7.4, 11.), (3.5, 18.)]; UNO = [(s,) for s in (.6, 1., 2., 5., 7.4, 14.)]
 N_R = dict(zip(RAROS, (1, 2)))
 DOBLES = [(r["separacion_ms"], np.log(r["nu"]), np.array([[a[0], a[2]] for a in r["alturas"]]).clip(0)) for r in json.load(open("forma.json"))["copias"]]
 

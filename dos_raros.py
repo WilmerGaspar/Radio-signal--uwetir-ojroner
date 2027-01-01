@@ -10,6 +10,8 @@ from comparar_catalogo import leer_catalogo
 RAROS = ["FRB20210922E", "FRB20200401B"]; PATRON = "FRB20210415C"; S = [1., 2., 3.5, 5., 7.4, 11., 18.]
 # PATRON: la pieza patron, que Pop y otros midieron por su cuenta (arXiv:2610.34848): -3.95 +- 0.07 y -4.14 +- 0.08. No entra en la cuenta de los 266.
 
+SALIDAS = ((1., .7, 0.), (.35, .4, -.5), (2., .4, -2.5))      # cola y ancho de partida, y cuanto se adelanta la llegada. Las dos ultimas son del 1 ene 2027: con la primera sola, 3 de los 720 golpes fabricados del duelo se quedaban cortos (ver HIPOTESIS.md)
+
 def ajuste(d, n, modo, seps):
     nu, Y = d["nu"], d["Y"]; N, m = Y.shape; h = d["dt"] / OS; tf = (np.arange(m * OS) - (OS - 1) / 2) * h; dd = K * (1 / nu ** 2 - 1 / 600 ** 2); e = {"libre": 1, "fijo": 0, "suelto": N}[modo]; b = 3 + (e if modo == "suelto" else 1 + e)
     def lt(q): return q[3:3 + N] if modo == "suelto" else q[3] + (q[4] if e else -4.) * np.log(nu / 600)
@@ -21,9 +23,9 @@ def ajuste(d, n, modo, seps):
         return (np.array(M), np.array(H)) if todo else np.array(M)
     k, best = n - 1, None
     for a0 in ((-1.8, -3.5) if modo != "fijo" else (-4.,)):
-        for s in seps:
-            eco = [np.log(d["tau"]) + a0 * np.log(nu / 600)] if modo == "suelto" else [np.log(d["tau"])] + [a0] * e
-            x0 = np.r_[d["p"], np.log(d["dt"] * .7), 0., np.hstack(eco), np.log(s)]; u = b - 3; lo, hi = (np.full(u, np.log(.05)), np.full(u, np.log(400.)))
+        for s, (ft, fa, mueve) in itertools.product(seps, SALIDAS):
+            lt0 = np.log(np.clip(d["tau"] * ft, .06, 390)); eco = [np.clip(lt0 + a0 * np.log(nu / 600), np.log(.06), np.log(390))] if modo == "suelto" else [lt0] + [a0] * e
+            x0 = np.r_[d["p"] + mueve, np.log(d["dt"] * fa), 0., np.hstack(eco), np.log(s)]; u = b - 3; lo, hi = (np.full(u, np.log(.05)), np.full(u, np.log(400.)))
             if modo == "libre": lo[1], hi[1] = -12, 8
             q = least_squares(lambda q: np.r_[(Y - mod(q)).ravel(), q[2] / .5], x0, x_scale=np.r_[1, .3, .05, np.full(u, .3), np.full(k, .2)], bounds=(np.r_[d["p"] - 15, np.log(.05), -3, lo, np.full(k, np.log(.5))], np.r_[d["p"] + 15, np.log(40), 3, hi, np.full(k, np.log(60))]), max_nfev=80)
             if best is None or q.cost < best.cost: best = q

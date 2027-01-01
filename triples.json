@@ -129,16 +129,16 @@
 "D_si_fueran_tres_normales": [
 20.3,
 34.3,
-49.5
+49.4
 ],
 "D_si_fuera_eco_raro": [
 -70.6,
 -48.8,
--25.5
+-25.6
 ],
 "pT": 0.0083,
-"pR": 0.0165,
-"veredicto": "tres pulsos con -4, rechazados"
+"pR": 0.0083,
+"veredicto": "ninguna describe bien los datos"
 }
 }
 }
