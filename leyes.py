@@ -1,5 +1,5 @@
 """Las tres leyes: flecha del tiempo (H1, H2), eco contra frecuencia (H3) y cuantos hay de cada brillo."""
-import glob, json, os, numpy as np
+import glob, json, os, numpy as np      # glob, json, os, binomtest, spearmanr y leer_catalogo no se usan aqui, pero otros programas los toman con "from leyes import *"
 from multiprocessing import Pool
 from scipy.ndimage import gaussian_filter1d
 from scipy.optimize import least_squares

@@ -3,7 +3,7 @@ from multiprocessing import Pool
 from frb_takens import *
 
 def pulse(width_ms, snr, rng):
-    t = np.arange(W); c = W / 2 + rng.uniform(-3, 3)
+    c = W / 2 + rng.uniform(-3, 3)
     s = width_ms / DT_MS / 2.355
     fine = (np.arange(W * 20) + .5) / 20 - .5
     p = np.exp(-.5 * ((fine - c) / s) ** 2).reshape(W, 20).mean(1)

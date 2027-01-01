@@ -53,7 +53,7 @@ def perfil_sep(a):
     def f(q,todo=False):
         P=[perfil(np.clip(np.exp(q[1]),.02,4),np.clip(np.exp(q[3]+q[4]*np.log(x/600)),.03,300),dt,2*K*dm*.0244140625/x**3) for x in nu]; o=[]; R=[]
         for k,i in enumerate(I):
-            L=[b for b in B if b['i']==i]; Y=np.concatenate([b['Y'] for b in L]); n=len(L); X=[]
+            L=[b for b in B if b['i']==i]; Y=np.concatenate([b['Y'] for b in L]); X=[]
             for j,b in enumerate(L):
                 c=tp+q[0]+K*q[2]*(b['nu']**-2-600.**-2); u=np.interp(b['T']-c,G,P[k]); v=np.interp(b['T']-c-s,G,P[k]); X.append((u,v))
             if comun:   # altura comun a las fases (escalada por el ruido de cada fase seria mejor; las fases tienen casi el mismo numero de canales)

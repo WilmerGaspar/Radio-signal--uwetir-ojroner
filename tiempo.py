@@ -31,7 +31,8 @@ def ajuste(d, n, eco, banda_t=True, sep_por_mitad=False):
 def analiza(a, d=None):
     nom, dm, n, eco = a; d = d or preparar(nom, dm); nu = d["nu"]; N = len(nu); x, cov, chi, gl, H, ne = ajuste(d, n, eco); t, S = x[:N], cov[:N, :N]; W = np.linalg.pinv(S)
     A = np.array([np.ones(N), K * (1 / nu ** 2 - 1 / 600 ** 2)]).T; P = np.linalg.pinv(A.T @ W @ A); b = P @ A.T @ W @ t; r = t - A @ b; c2 = float(r @ W @ r); e = np.sqrt(np.diag(S))
-    dmt = dm + b[1]; T = lambda be: 1e0 * K * dmt / 600 ** 2 * ((nu / 600) ** be - 1)                                   # exponente de la dispersion, dejando libre hora y DM
+    dmt = dm + b[1]
+    # B: exponente de la dispersion, dejando libre hora y DM (derivada de (nu/600)^b en b = -2)
     B = np.array([np.ones(N), K * (1 / nu ** 2 - 1 / 600 ** 2), K * dmt / 600 ** 2 * (nu / 600) ** -2 * np.log(nu / 600)]).T; Q = np.linalg.pinv(B.T @ W @ B); v = Q @ B.T @ W @ t
     return dict(nombre=nom, pulsos=n, eco=eco, chi2=round(chi, 1), gl=gl, nu=nu.round(1).tolist(), hora_ms=(t - b[0]).round(3).tolist(), err_ms=e.round(3).tolist(), resto_ms=r.round(3).tolist(), dDM=round(float(b[1]), 4), dDM_err=round(float(P[1, 1] ** .5), 4), chi2_resto=round(c2, 1), gl_resto=N - 2, p=round(float(CHI2.sf(c2, N - 2)), 3), rms_ms=round(float(np.sqrt(np.average(r ** 2, weights=1 / e ** 2))), 3), rango_ms=round(float(np.ptp(r)), 3), exponente=round(float(-2 + v[2]), 6), exponente_err=round(float(Q[2, 2] ** .5), 6), retraso_total_s=round(float(K * dm / 400.195 ** 2 / 1e3), 3))
 

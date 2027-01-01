@@ -9,7 +9,7 @@ Nobody outside this project has checked these results yet.
 
 ## What was measured
 Each burst is split into eight frequency bands. The scattering time follows τ ∝ ν^α, and α is left free.
-The sample is every Catalog 2 burst (repeaters included) with one listed component, a listed scattering time of at least 2 ms at 400 MHz, no exclusion flag and S/N ≥ 20, except those used in earlier tests here.
+The sample is every Catalog 2 burst (repeaters included) with one listed component, a listed scattering time of at least 2 ms at 400 MHz, no exclusion flag and S/N ≥ 20, except the 97 bursts used for the first laws and the reference burst. S/N is the detection value (`bonsai_snr` in the catalogue table), not the one from the fit (`snr_fitb`). Eleven of the 450 had appeared in our first test of Takens plots, where no index was measured.
 The lists, the cuts and the hypotheses were committed to this repository **before downloading each batch** ([HIPOTESIS.md](HIPOTESIS.md), in Spanish).
 
 | | Batch 1 (S/N ≥ 30) | Batch 2 (S/N 20 to 30) | Both |
@@ -97,6 +97,7 @@ Burst times are those of Catalog 2 (UTC at CHIME, infinite frequency): 2021-09-2
 - The two-component test was designed after seeing batch 1. Batch 2, which is fainter, did not confirm it at the level set in advance.
 - CHIME chose which bursts have measurable scattering by assuming −4, so the sample may lean towards that value.
 - The first two fits ignore the smearing inside each channel. Including it moves the overall median to −3.59 (−3.77 to −3.44).
+- The first fit uses the nominal centre of each band (725 MHz, for example) instead of the mean of the channels that survived (about 715). With the true frequencies the median moves from −3.80 to −3.82 (−4.00 to −3.69). The table is left as it was.
 - That third fit leaves out one detail (`redondeo.py`): CHIME rounds each channel up to the next sample when dedispersing, which widens the pulse by up to 1 ms. Including it, the median is −3.67 and the classes change from 215/25/22/4 to 218/24/20/4. The four unexplained bursts are the same. The table is left as it was.
 - A tail that is not a pure exponential, as expected from an extended scattering medium, also makes the fitted index shallower (Pop et al. discuss this).
 - The data have a time resolution of 0.983 ms. Baseband data would settle the two-component question.

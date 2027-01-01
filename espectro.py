@@ -1,5 +1,5 @@
 """Espectro infrarrojo de UGC 10667 con los recortes de SPHEREx (NASA): luz dentro de un circulo menos el cielo de alrededor."""
-import json, numpy as np
+import numpy as np
 from photutils.aperture import CircularAperture
 D = np.load("spherex_ugc10667.npz"); PIX = (6.15 / 206265) ** 2 * 1e9   # MJy/sr por pixel -> mJy
 MALAS = sum(1 << b for b in (0, 1, 2, 6, 7, 9, 10, 11, 14, 15, 17, 19, 20)); FUENTE = 1 << 21; Z = 0.03122

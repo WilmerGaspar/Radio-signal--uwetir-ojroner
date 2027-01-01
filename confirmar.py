@@ -1,5 +1,5 @@
 """Pone a prueba HIPOTESIS.md con los estallidos nuevos (curvas_bandas/) y mide la ley del brillo."""
-import json, glob, os, numpy as np
+import json, os, numpy as np
 from multiprocessing import Pool
 from scipy.stats import binomtest, spearmanr
 from leyes import *

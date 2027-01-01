@@ -71,6 +71,7 @@ Lo que sí conviene avisar: la tabla del Catálogo 2 lo trae como un solo pulso,
 
 Los catálogos de CHIME fijan el exponente del eco en -4. Aquí se deja libre. El plan (H5 a H10) y las dos listas se guardaron en [HIPOTESIS.md](HIPOTESIS.md) **antes de bajar cada tanda**.
 Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error de 1 o menos.
+El S/N es el de la detección (`bonsai_snr` en la tabla del Catálogo 2), no el del ajuste (`snr_fitb`). Quedan fuera los estallidos de las leyes 1, 2 y 4; once de los 450 sí habían salido en la primera prueba de figuras (`curvas/`), donde no se midió ningún exponente.
 
 | | Primera tanda (S/N 30 o más) | Segunda tanda (S/N 20 a 30) | Juntas |
 |---|---|---|---|
@@ -105,6 +106,7 @@ Se cuenta un estallido como medido si tiene 4 bandas útiles o más y un error d
 - La prueba de los dos pulsos se pensó después de ver la primera tanda. La segunda, más débil, no la confirmó al nivel que se había fijado.
 - CHIME escogió cuáles tienen eco suponiendo -4, así que la muestra puede estar cargada hacia ese valor.
 - Los dos primeros métodos no toman en cuenta el ensanchamiento dentro de cada canal. Con él, la mediana de todos da -3.59 (-3.77 a -3.44).
+- El primer método usa el centro nominal de cada banda (725 MHz, por ejemplo) y no el promedio de los canales que quedaron buenos (unos 715). Con la frecuencia real la mediana pasa de -3.80 a -3.82 (-4.00 a -3.69). La tabla se deja como estaba.
 - A ese tercer ajuste le falta un detalle (`redondeo.py`): CHIME alinea cada canal redondeando al punto siguiente, y eso ensancha el pulso hasta 1 ms. Contándolo, la mediana da -3.67 y los grupos quedan en 218, 24, 20 y 4 (en vez de 215, 25, 22 y 4). Los 4 que no se explican son los mismos. La tabla se deja como estaba.
 - Una nube gruesa hace una cola que no es exponencial pura, y eso también baja el exponente medido (lo comentan [Pop y otros](https://arxiv.org/abs/2610.34848)). En púlsares ya se conocen exponentes más bajos que 4 ([LOFAR](https://arxiv.org/abs/1706.04205)).
 - Los puntos son de 1 ms. Para saber si de verdad hay dos pulsos hacen falta datos más finos (los de banda base de CHIME).

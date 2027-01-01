@@ -1,5 +1,5 @@
 """Baja de IRSA (NASA) los recortes de SPHEREx alrededor de una direccion y los guarda juntos: imagen, varianza, banderas y longitud de onda de cada pixel."""
-import csv, io, os, subprocess, sys, tempfile, urllib.parse, numpy as np
+import csv, io, os, subprocess, tempfile, urllib.parse, numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from astropy.io import fits
 from astropy.wcs import WCS

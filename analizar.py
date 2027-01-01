@@ -3,7 +3,7 @@
   lejos del estallido (20 puntos antes, 40 despues del pico).
 - umbral con 5% de falsas alarmas (hay pocas ventanas de ruido reales para medir bien 1%).
 - control: el mismo estallido con los puntos barajados en el tiempo."""
-import glob, json, csv, numpy as np
+import glob, json, numpy as np
 from multiprocessing import Pool
 from frb_takens import *
 FPR_REAL = 0.05

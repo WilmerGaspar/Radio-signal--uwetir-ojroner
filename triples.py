@@ -3,7 +3,7 @@ Uso: python3 triples.py azar | duelo | resumen     (azar y duelo tardan varios m
 import os; os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import json, sys, numpy as np
 from concurrent.futures import ProcessPoolExecutor
-from dos_raros import RAROS, S, ajuste, leer
+from dos_raros import RAROS, ajuste, leer
 from ley2_candidatos import ajustar, pulso, OS, K
 from comparar_catalogo import leer_catalogo
 PARES = [(1., 2.), (1., 5.), (2., 5.), (2., 7.4), (3.5, 7.4), (2., 11.), (5., 11.), (7.4, 11.), (3.5, 18.)]; UNO = [(s,) for s in (1., 2., 5., 7.4)]
@@ -27,7 +27,8 @@ def mide(d):
     return dict(alfa=r["libre"]["x"][4], err=r["libre"]["err"] * c ** .5, fijo=f, ancho=a, doble=b, clase=0 if f <= 16 else 1 if b < -25 else 2 if min(a, b) <= 9 else 3)      # la misma regla de ley2_juntas.py
 
 def azar(a):
-    n, dm, cual, base, g, semilla = a; rng = np.random.default_rng([semilla, len(cual), int(dm)]); d = leer(n, dm); nu = d["nu"]; m = d["Y"].shape[1]; o = dict(nombre=n, receta=cual, semilla=semilla)
+    n, dm, cual, base, g, semilla = a      # OJO: "medida" y "amplia" tienen 6 letras, asi que comparten semilla (ver HIPOTESIS.md); no se cambia para que triples_azar.json se pueda repetir
+    rng = np.random.default_rng([semilla, len(cual), int(dm)]); d = leer(n, dm); nu = d["nu"]; m = d["Y"].shape[1]; o = dict(nombre=n, receta=cual, semilla=semilla)
     if cual == "control": Y = np.array(base["curva"])
     else:
         s, w = receta(cual, nu, rng); x = base["x"]; h = d["dt"] / OS; tf = (np.arange(m * OS) - (OS - 1) / 2) * h; T = np.array(base["alturas"]).sum(1); o |= dict(separaciones=s, pesos=w.round(3).tolist())

@@ -3,7 +3,7 @@ Uso: python ley2_grande.py --bajar    (unos 3 GB de trafico; guarda solo 8 banda
      python ley2_grande.py --medir    (los dos metodos, los pulsos fabricados y el control: ley2_medidas.json)
 Con --b, la segunda tanda (H8 a H10): los archivos terminan en _b."""
 import json, os, subprocess, sys, tempfile, warnings, zlib, numpy as np
-from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
+from concurrent.futures import ProcessPoolExecutor, as_completed
 from leyes import NU, ajustar_eco, eco_medido, fuerza, pico
 from comparar_catalogo import leer_catalogo
 from revision import C2, ajuste

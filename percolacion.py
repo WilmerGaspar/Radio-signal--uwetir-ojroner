@@ -1,7 +1,7 @@
 """Percolacion: prende casillas de la mas brillante a la mas debil y mira cuando se juntan en una sola isla.
 1) En el estallido FRB20190425A: con cuantas casillas prendidas un camino cruza de 400 a 800 MHz.
 2) En los mapas de SPHEREx: si la luz de un atomo forma una isla mas grande que la que forma el ruido."""
-import json, os, numpy as np, espectro as e
+import json, numpy as np, espectro as e
 from scipy.ndimage import label, map_coordinates
 D=e.D; n=len(D['I']); g=np.arange(-72,73,6.)       # segundos de arco: +x = este
 XE,YN=np.meshgrid(g,g); K=len(g); C=np.full((n,K,K),np.nan); L=np.full((n,K,K),np.nan); A=np.full((n,K,K),np.nan); E=np.full((n,K,K),np.nan)
