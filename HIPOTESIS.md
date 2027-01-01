@@ -76,6 +76,11 @@ Rechaza -4: el ajuste con -4 fijo queda más de 16 por encima del libre. Se arre
   La señal fuerte de dos pulsos sale en 23 de 45 rechazos de la primera tanda y en 2 de 6 de la segunda; en los fabricados, en 0 de 135.
 - **H10:** queda 1 de 93, FRB20220320B, en el límite (10.0 contra 9) y con la cola grave cortada por la ventana de los datos.
 - **Control de la segunda tanda:** frecuencias revueltas, -0.26.
+- **Defecto hallado en la segunda revisión (1 ene 2027):** el ajuste de dos pulsos de `ley2_candidatos.py` partía de pocos puntos y se quedaba corto en 31 de los 266 (χ² más de 0.5 por encima del mejor). Se le dieron más arranques y se repitió todo lo que depende de él. Las reglas y los cortes no se tocaron.
+  - Cambia un solo estallido de grupo: FRB20220320B pasa de "no se arregla" a "en duda" (6.0 contra 9). Con eso H10 queda en 0 de 93, los grupos de los 266 en 215, 25, 23 y 3, y en H9 se arreglan 6 de 6.
+  - El control de la segunda tanda queda en 12 de 17 (antes 11); el de la primera sigue en 51 de 118.
+  - No cambian las medianas, los rechazos (45 y 6, contra 0 y 0), ni el resultado de H5 a H9.
+  - Los otros ajustes se probaron con arranques distintos. El método 1 no se quedó corto en ninguno de los 266; el método 2, en uno (FRB20210115A, de -4.64 a -4.88), sin mover la mediana. En los 51 que no caben en -4, una búsqueda al azar con el programa ya corregido no cambió ningún grupo.
 
 ## H11 y una medida: ecolocalización (30 dic 2026)
 Los datos ya estaban bajados y vistos, pero esta prueba no se había corrido. La regla se guarda aquí antes de hacerlo.

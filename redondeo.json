@@ -3,9 +3,9 @@
 "con_error_1_o_menos": 253,
 "clases": {
 "ok_minus4": 218,
-"ambiguous": 20,
+"ambiguous": 21,
 "two_components_preferred": 24,
-"unexplained": 4
+"unexplained": 3
 },
 "sin_explicar": [
 [
@@ -22,11 +22,6 @@
 "FRB20210922E",
 -1.41,
 0.16
-],
-[
-"FRB20220320B",
--6.32,
-0.49
 ]
 ],
 "cambian": [

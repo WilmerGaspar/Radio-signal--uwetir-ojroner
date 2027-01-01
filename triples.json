@@ -4,15 +4,15 @@
 "piezas": 200,
 "tan_raros": 0,
 "clases": [
-126,
-74,
+125,
+75,
 0,
 0
 ],
-"alfa_mediana": -3.95,
+"alfa_mediana": -4.0,
 "alfa_90": [
--10.66,
--1.62
+-10.74,
+-1.64
 ]
 },
 "FRB20210922E amplia": {
@@ -24,9 +24,9 @@
 3,
 0
 ],
-"alfa_mediana": -3.35,
+"alfa_mediana": -3.32,
 "alfa_90": [
--6.52,
+-6.51,
 -0.92
 ]
 },
@@ -49,12 +49,12 @@
 "piezas": 200,
 "tan_raros": 0,
 "clases": [
-107,
-93,
+104,
+96,
 0,
 0
 ],
-"alfa_mediana": -4.14,
+"alfa_mediana": -4.17,
 "alfa_90": [
 -12.0,
 -1.78
@@ -64,14 +64,14 @@
 "piezas": 200,
 "tan_raros": 0,
 "clases": [
-123,
-75,
-2,
+128,
+71,
+1,
 0
 ],
-"alfa_mediana": -3.67,
+"alfa_mediana": -3.65,
 "alfa_90": [
--6.11,
+-5.97,
 -1.82
 ]
 },

@@ -32,19 +32,20 @@ The lists, the cuts and the hypotheses were committed to this repository **befor
 ## The bursts that do not fit
 Of the 51 bursts that reject −4 with a single pulse:
 - **25 are clearly better described by two components** with α = −4 (Δχ² above 25 against a single pulse with free α). Two components have more free parameters, so this was checked on simulations: it never happened in 135 simulated single pulses with an unusual α that also rejected −4. Catalog 2 lists one component for each of them.
-- **22 are ambiguous.** Two components do repair the fit, but that alone proves little: they also repair 62 of those 135 simulated pulses.
-- **4 are not explained** by two components or by a width that changes with frequency:
+- **23 are ambiguous.** Two components do repair the fit, but that alone proves little: they also repair 63 of those 135 simulated pulses.
+- **3 are not explained** by two components or by a width that changes with frequency:
 
 | Burst | α (includes intra-channel smearing) | Comment |
 |---|---|---|
 | FRB 20210922E | −1.41 ± 0.16 | clear, detected in 8 bands |
 | FRB 20200401B | −1.94 ± 0.12 | clear, detected in 8 bands |
-| FRB 20210113E | −2.59 ± 0.20 | marginal |
-| FRB 20220320B | −6.34 ± 0.49 | marginal; its low-frequency tail does not fit in the data window |
+| FRB 20210113E | −2.59 ± 0.20 | marginal (Δχ² of 9.4 against a limit of 9) |
+
+**Correction (1 January 2027).** This list used to have four bursts. The two-component search started from too few points and missed the best fit in 31 of the 266 bursts. With more starting points, FRB 20220320B (−6.34 ± 0.49) moves from unexplained to ambiguous. It was already marginal, and its low-frequency tail does not fit in the data window. The other 265 bursts keep their class, and the medians do not change.
 
 The two most extreme values in the table are not physical indices: FRB 20181223A (at the −12 limit of the fit) and FRB 20230825F (+3.5) are poor single-pulse fits in only 4 bands.
 
-The four above are candidates, not discoveries. Their tails may not be plasma scattering, or they may hide more components.
+The three above are candidates, not discoveries. Their tails may not be plasma scattering, or they may hide more components.
 
 ### A closer look at the two clear ones
 ![Two bursts, band by band](two_bursts.png)
@@ -98,7 +99,7 @@ Burst times are those of Catalog 2 (UTC at CHIME, infinite frequency): 2021-09-2
 - CHIME chose which bursts have measurable scattering by assuming −4, so the sample may lean towards that value.
 - The first two fits ignore the smearing inside each channel. Including it moves the overall median to −3.59 (−3.77 to −3.44).
 - The first fit uses the nominal centre of each band (725 MHz, for example) instead of the mean of the channels that survived (about 715). With the true frequencies the median moves from −3.80 to −3.82 (−4.00 to −3.69). The table is left as it was.
-- That third fit leaves out one detail (`redondeo.py`): CHIME rounds each channel up to the next sample when dedispersing, which widens the pulse by up to 1 ms. Including it, the median is −3.67 and the classes change from 215/25/22/4 to 218/24/20/4. The four unexplained bursts are the same. The table is left as it was.
+- That third fit leaves out one detail (`redondeo.py`): CHIME rounds each channel up to the next sample when dedispersing, which widens the pulse by up to 1 ms. Including it, the median is −3.67 and the classes change from 215/25/23/3 to 218/24/21/3. The three unexplained bursts are the same. The table is left as it was.
 - A tail that is not a pure exponential, as expected from an extended scattering medium, also makes the fitted index shallower (Pop et al. discuss this).
 - The data have a time resolution of 0.983 ms. Baseband data would settle the two-component question.
 - Others have measured the index freely in smaller samples: 36 ASKAP bursts ([Scott et al. 2025](https://arxiv.org/abs/2505.17497)) and 8 bursts of one repeater with LOFAR, from −4.5 to −1.7 with large errors ([Gopinath et al. 2024](https://arxiv.org/abs/2305.06393)). In a short literature search we found no larger sample than the one here. We may have missed one.

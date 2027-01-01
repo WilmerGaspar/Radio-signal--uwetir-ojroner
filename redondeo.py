@@ -1,6 +1,6 @@
 """Cuanto cambia la tabla de los 266 si se cuenta el redondeo de CHIME (revision del 31 dic 2026).
 CHIME alinea cada canal con ceil(), asi que los canales de una banda quedan corridos entre 0 y 1 punto. ley2_candidatos.py no lo cuenta; aqui se agrega como una caja de un punto.
-Uso: python3 redondeo.py   (unos 2 minutos; escribe redondeo.json)"""
+Uso: python3 redondeo.py   (varios minutos; escribe redondeo.json)"""
 import os; os.environ.setdefault("OMP_NUM_THREADS", "1"); os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 import csv, json, numpy as np, ley2_candidatos as L
 from collections import Counter

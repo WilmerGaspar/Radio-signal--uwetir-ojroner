@@ -36,9 +36,11 @@ def ajustar(d, modo):
             else: yield A @ c
     f = lambda q: np.concatenate([(y - m) for y, m in zip(Y, piezas(q))] + [[q[3] / .5]]); best = None; ini = {"libre": (-4., -1.5), "fijo": (None,), "ancho": (0., -2.), "doble": tuple(np.log(np.array([1.5, 4., 10.]) * max(dt, .4 * d["tau"] ** .5)))}[modo]
     lim = {"libre": (-12, 8), "fijo": (-1, 1), "ancho": (-8, 6), "doble": (np.log(.5 * dt), np.log(80.))}[modo]
-    for v in ini:
-        for ft in (1., .4):
-            x0 = np.array([d["p"], np.log(dt * .7), np.log(d["tau"] * ft), 0., 0. if v is None else np.clip(v, lim[0] + .01, lim[1] - .01)])
+    # Arranques: los primeros son los de la version original. Los de "otros" se agregaron el 1 ene 2027: sin ellos el ajuste de dos pulsos se quedaba corto en 31 de los 266 (ver HIPOTESIS.md)
+    otros = {"libre": (-6., -2.5, 0.), "fijo": (None,), "ancho": (-4., -1., 2.), "doble": tuple(np.log([1., 2.5, 6., 16., 30., 50.]))}[modo]
+    for L, G in ((ini, ((1., .7, 0.), (.4, .7, 0.))), (otros, ((.15, 1.5, 0.), (2.5, .4, -1.)))):
+        for v, (ft, fa, mueve) in ((v, g) for v in L for g in G):
+            x0 = np.array([d["p"] + mueve, np.log(dt * fa), np.clip(np.log(d["tau"] * ft), np.log(.051), np.log(399)), 0., 0. if v is None else np.clip(v, lim[0] + .01, lim[1] - .01)])
             try: q = least_squares(f, x0, x_scale=[1, .3, .3, .05, 1], bounds=([d["p"] - 15, np.log(.05), np.log(.05), -3, lim[0]], [d["p"] + 15, np.log(40), np.log(400), 3, lim[1]]), max_nfev=80)
             except Exception: continue
             if best is None or q.cost < best.cost: best = q
